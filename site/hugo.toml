@@ -1,0 +1,72 @@
+baseURL = "https://biddestonewoods.us/"
+title = "Biddestone Woods"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Biddestone Woods is a wooded neighborhood of 30 households. Information for visitors, realtors, and prospective buyers."
+  portalURL = "https://community.biddestonewoods.us"
+  boardEmail = "board@biddestonewoods.us"
+  pdfWarnBytes = 10485760   # Warn when a PDF exceeds 10 MB (SPEC.md 4.5)
+
+# Layouts chosen by path, so Pages CMS edits never need to touch them
+[[cascade]]
+  layout = "gallery"
+  [cascade.target]
+    path = "/gallery"
+[[cascade]]
+  layout = "documents"
+  [cascade.target]
+    path = "/documents"
+[[cascade]]
+  layout = "faq"
+  [cascade.target]
+    path = "/faq"
+
+[menus]
+  [[menus.main]]
+    name = "About"
+    url = "/#about"
+    weight = 10
+  [[menus.main]]
+    name = "News"
+    pageRef = "/news"
+    weight = 20
+  [[menus.main]]
+    name = "Gallery"
+    pageRef = "/gallery"
+    weight = 30
+  [[menus.main]]
+    name = "Documents and Bylaws"
+    pageRef = "/documents"
+    weight = 40
+  [[menus.main]]
+    name = "FAQ"
+    pageRef = "/faq"
+    weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 75
+
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.instagram]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.x]
+    disable = true
+  [privacy.youtube]
+    disable = true

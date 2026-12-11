@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="wrap">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <div class="faq">
+    {{- range hugo.Data.faq }}
+    <details>
+      <summary>{{ .question }}</summary>
+      <div class="answer">{{ .answer | markdownify }}</div>
+    </details>
+    {{- end }}
+  </div>
+  <p>More questions? <a href="/contact/">Contact the board</a>.</p>
+</section>
+{{ end }}

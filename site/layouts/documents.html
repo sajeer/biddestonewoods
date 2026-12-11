@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="wrap">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <ul class="documents">
+    {{- range hugo.Data.documents }}
+    {{- $file := .file }}
+    {{- $local := path.Join "static" $file }}
+    {{- $size := 0 }}
+    {{- if fileExists $local }}
+      {{- $size = (os.Stat $local).Size }}
+    {{- else }}
+      {{- errorf "Document file not found: %s (listed in data/documents.yaml)" $local }}
+    {{- end }}
+    {{- if gt $size site.Params.pdfWarnBytes }}
+      {{- warnf "Document %s is %d MB. Keep PDFs under 10 MB (SPEC.md 4.5)." $file (div $size 1048576) }}
+    {{- end }}
+    <li>
+      <h2><a href="{{ $file }}">{{ .title }}</a></h2>
+      <p class="meta">PDF, {{ lang.FormatNumber 0 (div (float $size) 1024) }} KB{{ with .updated }}. Updated <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "January 2, 2006" . }}</time>{{ end }}</p>
+      {{- with .description }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

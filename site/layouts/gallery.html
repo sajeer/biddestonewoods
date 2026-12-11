@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="wrap">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  {{- with .Params.photos }}
+  <ul class="gallery">
+    {{- range . }}
+    <li>
+      <figure>
+        {{ partial "image.html" (dict "src" .image "alt" .alt "size" "600x450" "full" true) }}
+        {{- with .caption }}
+        <figcaption>{{ . }}</figcaption>
+        {{- end }}
+      </figure>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p>Photos are coming soon.</p>
+  {{- end }}
+</section>
+{{ end }}

@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">Biddestone Woods</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <a class="btn btn-portal" href="{{ site.Params.portalURL }}">Resident Portal Login</a>
+  </div>
+</header>

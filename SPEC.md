@@ -70,9 +70,9 @@ biddestone-woods/
 ├── README.md                   # Operator guide (Phase 7)
 ├── .gitignore                  # Includes .env*, site/public/, rendered app.yml
 ├── .gitattributes              # Forces LF for *.sh, *.yml, *.yaml, *.md, *.toml
+├── .pages.yml                  # Pages CMS configuration (Pages CMS reads it only from the repository root)
 ├── site/                       # Hugo public site
 │   ├── hugo.toml
-│   ├── .pages.yml              # Pages CMS configuration
 │   ├── content/
 │   │   ├── _index.md           # Hero and neighborhood overview
 │   │   ├── gallery.md
@@ -100,6 +100,7 @@ biddestone-woods/
 │       ├── compose.yaml        # Option C only (dedicated tunnel)
 │       └── config.yml.example  # Option A only (host cloudflared)
 ├── docs/
+│   ├── cloudflare-pages.md     # Public site deployment and Pages CMS setup (Phase 3)
 │   ├── dns-email.md
 │   ├── cloudflare-access.md
 │   ├── backup-restore.md
@@ -133,7 +134,7 @@ biddestone-woods/
 - **Contact:** `board@biddestonewoods.us` as a mailto link. No contact form.
 
 ### 4.2 Technical Requirements
-- Hugo extended, static output only, and no JavaScript framework. The only JavaScript allowed is optional gallery lightbox code under 5 KB.
+- Hugo with WebP encoding (the extended edition on older releases; every edition from v0.153 onward bundles WebP), static output only, and no JavaScript framework. The only JavaScript allowed is optional gallery lightbox code under 5 KB.
 - Custom minimal theme in `site/layouts/`. No git submodule themes.
 - Mobile-first and accessible, with semantic HTML, alt text on every image, and sufficient contrast. Light and dark mode through `prefers-color-scheme`.
 - **Photo privacy:** Gallery photos live in `assets/gallery/`, not `static/`, so only Hugo-processed versions are published. Hugo re-encoding to WebP removes EXIF data, including GPS. Add a build check that fails if any published JPEG contains EXIF GPS tags.
@@ -141,12 +142,12 @@ biddestone-woods/
 - No analytics or third-party scripts. Cloudflare Web Analytics may be added later.
 
 ### 4.3 Content Model
-- `news/*.md`: `title`, `date`, `summary`, `image` (optional), `draft`.
+- `news/*.md`: `title`, `date`, `summary`, `image` (optional), `image_alt` (required when `image` is set), `draft`.
 - `data/documents.yaml`: `title`, `file`, `description`, `updated`.
 - `data/faq.yaml`: `question`, `answer`.
 
 ### 4.4 Editing with Pages CMS
-- `site/.pages.yml` defines a `news` collection, single-file editors for the overview, contact, gallery, FAQ, and documents data, and media folders `site/assets/gallery` and `site/static/docs`.
+- `.pages.yml` at the repository root (Pages CMS does not read it from a subfolder) defines a `news` collection, single-file editors for the overview, contact, gallery, FAQ, and documents data, and media folders `site/assets/gallery` and `site/static/docs`.
 - Editors sign in at `https://app.pagescms.org` with GitHub. Document this in `docs/board-guide.md`.
 
 ### 4.5 Deployment (Cloudflare Pages)
@@ -454,6 +455,10 @@ Claude Code requests each input before the phase that needs it. Values go only i
 - Removed the development machine WSL distro name from operator inputs.
 - Moved `scripts/` and `windows/` inside the repository root in Section 3.
 - `.gitattributes` also sets CRLF for `*.ps1` and marks images and PDFs as binary.
+- `.pages.yml` moved from `site/` to the repository root, because Pages CMS reads it only from there.
+- Added the `image_alt` news field so every image has alt text.
+- Hugo requirement restated as WebP-capable Hugo. Recent releases no longer print "+extended".
+- Added `docs/cloudflare-pages.md` for the Phase 3 deployment steps.
 
 ### From v3.1 to v3.2 (separate development machine)
 - Phase 0 now checks only the development machine, with no Docker checks. It runs as a Bash script inside WSL2.

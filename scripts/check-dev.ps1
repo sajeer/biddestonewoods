@@ -34,10 +34,13 @@ if ($git) {
 $hugo = Get-Command hugo -ErrorAction SilentlyContinue
 if ($hugo) {
     $hv = (hugo version) -join ' '
-    if ($hv -match '\+extended') {
-        Add-Result 'Hugo extended' 'PASS' $hv
+    # Older releases print "+extended". Recent releases (for example v0.171) bundle libwebp in
+    # every build and no longer print the marker, so also accept libwebp in "hugo env".
+    $henv = (hugo env) -join ' '
+    if ($hv -match '\+extended' -or $henv -match 'libwebp') {
+        Add-Result 'Hugo (WebP capable)' 'PASS' $hv
     } else {
-        Add-Result 'Hugo extended' 'FAIL' "Hugo found but not the extended edition: $hv"
+        Add-Result 'Hugo (WebP capable)' 'FAIL' "Hugo found but WebP encoding support not detected: $hv"
     }
 } else {
     Add-Result 'Hugo extended' 'FAIL' 'hugo not found on PATH'

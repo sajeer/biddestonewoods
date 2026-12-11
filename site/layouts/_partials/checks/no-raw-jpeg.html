@@ -1,0 +1,18 @@
+{{- /*
+  Photo privacy build check (SPEC.md 4.2). Fails the build if any JPEG sits in a folder that Hugo
+  publishes without processing (static/ or content/). Gallery and news photos belong in
+  site/assets/gallery, where Hugo re-encodes them to WebP and strips EXIF data, including GPS.
+  As a result, no JPEG is published, so no published JPEG can contain EXIF GPS tags.
+  Context: directory path relative to the site folder. Recurses into subfolders.
+*/ -}}
+{{- $dir := . }}
+{{- if fileExists $dir }}
+  {{- range os.ReadDir $dir }}
+    {{- $p := path.Join $dir .Name }}
+    {{- if .IsDir }}
+      {{- partial "checks/no-raw-jpeg.html" $p }}
+    {{- else if in (slice ".jpg" ".jpeg" ".jpe" ".jfif") (lower (path.Ext .Name)) }}
+      {{- errorf "Photo privacy check failed: %s would be published without removing EXIF data. Move it to site/assets/gallery." $p }}
+    {{- end }}
+  {{- end }}
+{{- end }}

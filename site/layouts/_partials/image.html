@@ -1,0 +1,17 @@
+{{- /*
+  Renders an image from site/assets as WebP. Re-encoding removes EXIF data, including GPS.
+  Context: dict "src" (path such as /gallery/photo.jpg) "alt" "size" (Fill spec such as 600x450)
+  Optional: "full" (true to wrap in a link to a larger version)
+*/ -}}
+{{- $src := strings.TrimPrefix "/" .src }}
+{{- $img := resources.Get $src }}
+{{- if not $img }}{{ errorf "Image not found in site/assets: %q" .src }}{{ end }}
+{{- if not .alt }}{{ errorf "Missing alt text for image %q" .src }}{{ end }}
+{{- $thumb := $img.Fill (printf "%s webp q75 smart" .size) }}
+{{- $tag := printf `<img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">` $thumb.RelPermalink $thumb.Width $thumb.Height (.alt | htmlEscape) }}
+{{- if .full }}
+  {{- $large := $img.Fit "1600x1600 webp q80" }}
+<a href="{{ $large.RelPermalink }}">{{ $tag | safeHTML }}</a>
+{{- else }}
+{{ $tag | safeHTML }}
+{{- end }}

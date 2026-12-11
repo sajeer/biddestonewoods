@@ -1,0 +1,166 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Pages CMS reads this file from the repository root, so paths below include site/.
+media:
+  - name: gallery
+    label: Photos
+    input: site/assets/gallery
+    output: /gallery
+    categories: [image]
+  - name: docs
+    label: Documents (PDF)
+    input: site/static/docs
+    output: /docs
+    categories: [document]
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: site/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: summary
+        label: Summary (one or two sentences)
+        type: text
+      - name: image
+        label: Image (optional)
+        type: image
+        options: { media: gallery }
+      - name: image_alt
+        label: Image description for screen readers (required if an image is set)
+        type: string
+      - name: draft
+        label: Draft (not published)
+        type: boolean
+        default: false
+      - name: body
+        label: Body
+        type: rich-text
+        options: { format: markdown }
+
+  - name: overview
+    label: Home page overview
+    type: file
+    path: site/content/_index.md
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: description
+        label: Search engine description
+        type: text
+      - name: body
+        label: Neighborhood overview
+        type: rich-text
+        options: { format: markdown }
+
+  - name: gallery
+    label: Photo gallery
+    type: file
+    path: site/content/gallery.md
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: description
+        label: Search engine description
+        type: text
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options: { media: gallery }
+          - name: alt
+            label: Description for screen readers
+            type: string
+            required: true
+          - name: caption
+            label: Caption (optional)
+            type: string
+      - name: body
+        label: Introduction
+        type: rich-text
+        options: { format: markdown }
+
+  - name: documents
+    label: Documents and Bylaws
+    type: file
+    path: site/data/documents.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: file
+        label: PDF file
+        type: file
+        required: true
+        options: { media: docs }
+      - name: description
+        label: Description
+        type: text
+      - name: updated
+        label: Last updated
+        type: date
+        options: { format: yyyy-MM-dd }
+
+  - name: faq
+    label: Buyer and Realtor FAQ
+    type: file
+    path: site/data/faq.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: question
+        label: Question
+        type: string
+        required: true
+      - name: answer
+        label: Answer
+        type: rich-text
+        options: { format: markdown }
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: site/content/contact.md
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: description
+        label: Search engine description
+        type: text
+      - name: body
+        label: Page text
+        type: rich-text
+        options: { format: markdown }

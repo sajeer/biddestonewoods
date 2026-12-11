@@ -1,0 +1,101 @@
+/* Biddestone Woods: minimal mobile-first theme. Light and dark through prefers-color-scheme. */
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1f2421;
+  --muted: #4f5a53;
+  --border: #d9dcd6;
+  --accent: #2f5d3a;
+  --accent-text: #ffffff;
+  --link: #24532f;
+  --focus: #b35c00;
+  --radius: 8px;
+  --max: 64rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131714;
+    --surface: #1b211d;
+    --text: #e8ebe6;
+    --muted: #b4bdb6;
+    --border: #344038;
+    --accent: #8fc79c;
+    --accent-text: #0f1a12;
+    --link: #a6d6b1;
+    --focus: #ffb366;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 1.5rem 0 1rem; }
+h2 { font-size: 1.4rem; margin-top: 2rem; }
+h3 { font-size: 1.15rem; margin: 0.5rem 0; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1rem; }
+.prose { max-width: 42rem; }
+.meta { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0; }
+
+.skip-link { position: absolute; left: -999px; top: 0; padding: 0.5rem 1rem; background: var(--surface); }
+.skip-link:focus { left: 1rem; z-index: 10; }
+
+/* Header */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.brand { font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--text); text-decoration: none; padding: 0.5rem 0; display: inline-block; }
+.nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; }
+.header-inner .btn-portal { margin-left: auto; }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 0.65rem 1.1rem; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-text); font-weight: 600; text-decoration: none;
+  border: 2px solid var(--accent);
+}
+.btn:hover { filter: brightness(1.1); }
+.btn-secondary { background: transparent; color: var(--link); }
+.btn-portal { box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
+
+/* Home */
+.hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 2rem 0 2.5rem; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Cards (news) */
+.cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+.card img { border-radius: calc(var(--radius) - 2px); margin-bottom: 0.5rem; }
+
+/* Gallery */
+.gallery { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.gallery figure { margin: 0; }
+.gallery img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.gallery figcaption { color: var(--muted); font-size: 0.9rem; padding-top: 0.25rem; }
+.lead-image { margin: 1rem 0; }
+
+/* Documents */
+.documents { list-style: none; padding: 0; }
+.documents li { border-bottom: 1px solid var(--border); padding: 0.75rem 0; }
+.documents h2 { font-size: 1.15rem; margin: 0; }
+
+/* FAQ */
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin: 0.5rem 0; }
+.faq summary { cursor: pointer; padding: 0.85rem 1rem; font-weight: 600; }
+.faq .answer { padding: 0 1rem 0.5rem; }
+
+/* Footer */
+.site-footer { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+.site-footer p { margin: 0.25rem 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,8 @@
+<li class="card">
+  {{- with .Params.image }}
+  {{ partial "image.html" (dict "src" . "alt" ($.Params.image_alt | default "") "size" "600x338") }}
+  {{- end }}
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+  {{- with .RawSummary }}<p>{{ . }}</p>{{ end }}
+</li>

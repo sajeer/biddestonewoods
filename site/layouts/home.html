@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.tagline }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <p class="actions">
+      <a class="btn btn-portal" href="{{ site.Params.portalURL }}">Resident Portal Login</a>
+      <a class="btn btn-secondary" href="/documents/">Documents and Bylaws</a>
+    </p>
+  </div>
+</section>
+
+<section id="about" class="wrap prose">
+  <h2>About the neighborhood</h2>
+  {{ .Content }}
+</section>
+
+{{- with first 3 (where site.RegularPages "Section" "news") }}
+<section class="wrap">
+  <h2>Latest news</h2>
+  <ul class="cards">
+    {{- range . }}
+    {{ partial "news-card.html" . }}
+    {{- end }}
+  </ul>
+  <p><a href="/news/">All news</a></p>
+</section>
+{{- end }}
+{{ end }}

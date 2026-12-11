@@ -1,0 +1,18 @@
+# Edited in Pages CMS (Documents). Files live in site/static/docs.
+# file: public path written by Pages CMS, for example /docs/<name>.pdf
+- title: Bylaws
+  file: /docs/biddestone-woods-bylaws.pdf
+  description: "[Placeholder] The bylaws of the Biddestone Woods homeowners association."
+  updated: "2026-12-11"
+- title: CC&Rs and Deed Restrictions
+  file: /docs/ccrs-and-deed-restrictions.pdf
+  description: "[Placeholder] Covenants, conditions, restrictions, and deed restrictions."
+  updated: "2026-12-11"
+- title: Architectural Review Guidelines
+  file: /docs/architectural-review-guidelines.pdf
+  description: "[Placeholder] How to request approval for exterior changes."
+  updated: "2026-12-11"
+- title: New Homeowner Welcome Packet
+  file: /docs/new-homeowner-welcome-packet.pdf
+  description: "[Placeholder] Useful information for new residents."
+  updated: "2026-12-11"
