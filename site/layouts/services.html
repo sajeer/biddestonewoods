@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="wrap">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  {{- range hugo.Data.services }}
+  <h2>{{ .group }}</h2>
+  {{- with .intro }}
+  <p class="meta">{{ . }}</p>
+  {{- end }}
+  <ul class="services">
+    {{- range .items }}
+    {{- $u := urls.Parse .url }}
+    {{- if ne $u.Scheme "https" }}{{ errorf "Local Services link must use https: %s" .url }}{{ end }}
+    <li class="card">
+      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+      <p class="meta">{{ strings.TrimPrefix "www." $u.Host }}</p>
+      {{- with .description }}
+      <p>{{ . }}</p>
+      {{- end }}
+      {{- with .phones }}
+      <ul class="phones">
+        {{- range . }}
+        {{- $d := replaceRE `[^0-9]` "" .number }}
+        {{- if eq (len $d) 10 }}{{ $d = print "1" $d }}{{ end }}
+        <li>{{ .label }}: <a href="tel:+{{ $d }}">{{ .number }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- with .Params.reviewed }}
+  <p class="meta">Links and phone numbers last checked <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "January 2, 2006" . }}</time>. Please tell the board about any changes.</p>
+  {{- end }}
+</section>
+{{ end }}

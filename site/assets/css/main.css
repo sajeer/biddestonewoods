@@ -94,6 +94,13 @@ h3 { font-size: 1.15rem; margin: 0.5rem 0; }
 .faq summary { cursor: pointer; padding: 0.85rem 1rem; font-weight: 600; }
 .faq .answer { padding: 0 1rem 0.5rem; }
 
+/* Local Services */
+.services { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.services h3 { margin-top: 0; }
+.services p { margin: 0.35rem 0; }
+.phones { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.phones li { padding: 0.15rem 0; }
+
 /* Footer */
 .site-footer { margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--border); color: var(--muted); background: var(--surface); }
 .site-footer p { margin: 0.25rem 0; }

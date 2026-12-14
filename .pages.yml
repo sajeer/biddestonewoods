@@ -148,6 +148,71 @@ content:
         type: rich-text
         options: { format: markdown }
 
+  - name: services_page
+    label: Local Services page
+    type: file
+    path: site/content/services.md
+    fields:
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: description
+        label: Search engine description
+        type: text
+      - name: reviewed
+        label: Links last checked
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: body
+        label: Introduction
+        type: rich-text
+        options: { format: markdown }
+
+  - name: services
+    label: Local Services list
+    type: file
+    path: site/data/services.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: group
+        label: Section heading
+        type: string
+        required: true
+      - name: intro
+        label: Section note
+        type: string
+      - name: items
+        label: Organizations
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: url
+            label: Official website (https)
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+          - name: phones
+            label: Public phone numbers
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: number
+                label: Number (for example 248-555-0100)
+                type: string
+                required: true
+
   - name: contact
     label: Contact page
     type: file

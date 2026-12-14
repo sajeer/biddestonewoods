@@ -22,6 +22,10 @@ disableKinds = ["taxonomy", "term"]
   layout = "faq"
   [cascade.target]
     path = "/faq"
+[[cascade]]
+  layout = "services"
+  [cascade.target]
+    path = "/services"
 
 [menus]
   [[menus.main]]
@@ -44,6 +48,10 @@ disableKinds = ["taxonomy", "term"]
     name = "FAQ"
     pageRef = "/faq"
     weight = 50
+  [[menus.main]]
+    name = "Local Services"
+    pageRef = "/services"
+    weight = 55
   [[menus.main]]
     name = "Contact"
     pageRef = "/contact"

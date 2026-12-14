@@ -1,4 +1,4 @@
-# Biddestone Woods Web Presence: Implementation Spec (v3.3, Windows Host, Docker Desktop)
+# Biddestone Woods Web Presence: Implementation Spec (v3.4, Windows Host, Docker Desktop)
 
 **Audience:** Claude Code
 **Goal:** Build and document a two-tier web presence for 30 households (about 60 to 100 users) with minimal resources, minimal maintenance, and open-source tools only.
@@ -78,11 +78,13 @@ biddestone-woods/
 │   │   ├── gallery.md
 │   │   ├── documents.md
 │   │   ├── faq.md
+│   │   ├── services.md         # Local Services page
 │   │   ├── contact.md
 │   │   └── news/
 │   ├── data/
 │   │   ├── documents.yaml      # PDF titles, files, descriptions
-│   │   └── faq.yaml            # FAQ questions and answers
+│   │   ├── faq.yaml            # FAQ questions and answers
+│   │   └── services.yaml       # Local Services groups, links, and public phone numbers
 │   ├── assets/
 │   │   ├── css/main.css
 │   │   └── gallery/            # Source photos (processed by Hugo)
@@ -131,6 +133,11 @@ biddestone-woods/
   - `architectural-review-guidelines.pdf`
   - `new-homeowner-welcome-packet.pdf`
 - **Buyer and realtor FAQ:** Collapsible items using native `<details>` elements, covering dues schedule, architectural review, closing and status letter requests, and trash and snow removal.
+- **Local Services:** Official links and public phone numbers in three groups, generated from `data/services.yaml`:
+  - City, Schools, and County: City of Farmington Hills (City Hall, Police, Trash and Recycling, City Clerk and Elections), Farmington Public Schools, Oakland County.
+  - Utilities: DTE Energy, Consumers Energy, Oakland County Water Resources Commissioner.
+  - Internet Providers: Spectrum, AT&T, Farmington Area FiberCity.
+  - Links must use https. Phone numbers become tap-to-call links. The page shows a "last checked" date, and the board rechecks links at least once a year. Public organizations only, no personal contacts.
 - **Contact:** `board@biddestonewoods.us` as a mailto link. No contact form.
 
 ### 4.2 Technical Requirements
@@ -145,6 +152,7 @@ biddestone-woods/
 - `news/*.md`: `title`, `date`, `summary`, `image` (optional), `image_alt` (required when `image` is set), `draft`.
 - `data/documents.yaml`: `title`, `file`, `description`, `updated`.
 - `data/faq.yaml`: `question`, `answer`.
+- `data/services.yaml`: list of `group`, `intro`, `items` (`name`, `url`, `description`, `phones` (`label`, `number`)).
 
 ### 4.4 Editing with Pages CMS
 - `.pages.yml` at the repository root (Pages CMS does not read it from a subfolder) defines a `news` collection, single-file editors for the overview, contact, gallery, FAQ, and documents data, and media folders `site/assets/gallery` and `site/static/docs`.
@@ -447,6 +455,9 @@ Claude Code requests each input before the phase that needs it. Values go only i
 ---
 
 ## 12. Change Log
+
+### From v3.3 to v3.4 (Local Services page)
+- Added a Local Services page (`content/services.md`, `data/services.yaml`, Pages CMS editor) with city, school, county, utility, and internet provider links, and a "Local Services" menu item.
 
 ### From v3.2 to v3.3 (Windows folder on the development machine)
 - The development machine working copy is the Windows folder `C:\Projects\Biddestone`, using native Windows tools. WSL2 is no longer required on the development machine.

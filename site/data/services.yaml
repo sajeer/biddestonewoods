@@ -1,0 +1,81 @@
+# Edited in Pages CMS (Local Services). Public organizations only; no personal contacts.
+# Links and phone numbers were checked on 2026-12-14. Recheck at least once a year.
+- group: City, Schools, and County
+  intro: For emergencies, always call 911.
+  items:
+    - name: City of Farmington Hills
+      url: https://www.fhgov.com/
+      description: City Hall, 31555 W. Eleven Mile Rd. Open Monday to Friday, 8:30 a.m. to 4:30 p.m.
+      phones:
+        - label: City Hall
+          number: 248-871-2400
+    - name: Farmington Hills Police
+      url: https://www.fhgov.com/department-and-services/police/
+      description: Police department and non-emergency reports.
+      phones:
+        - label: Non-emergency (24 hours)
+          number: 248-871-2600
+    - name: Trash and Recycling
+      url: https://www.fhgov.com/trash
+      description: Collection schedules, trash day lookup, and yard waste information from the Department of Public Works.
+      phones:
+        - label: Public Works
+          number: 248-871-2850
+    - name: City Clerk and Elections
+      url: https://www.fhgov.com/department-and-services/city-clerk/
+      description: Voter registration, elections, and city records.
+      phones:
+        - label: City Clerk
+          number: 248-871-2410
+        - label: Voter registration
+          number: 248-871-2414
+    - name: Farmington Public Schools
+      url: https://www.farmington.k12.mi.us/
+      description: The public school district serving Farmington and Farmington Hills.
+      phones: []
+    - name: Oakland County
+      url: https://www.oaklandcountymi.gov/
+      description: County government services, including courts, health, and property records.
+      phones:
+        - label: Main line
+          number: 248-858-1000
+
+- group: Utilities
+  intro: Check a recent bill to confirm which company provides electricity and natural gas to your home.
+  items:
+    - name: DTE Energy
+      url: https://www.dteenergy.com/
+      description: Electricity and natural gas. Manage accounts and report outages online.
+      phones:
+        - label: Gas emergency
+          number: 800-947-5000
+    - name: Consumers Energy
+      url: https://www.consumersenergy.com/
+      description: Natural gas and electricity. Manage accounts and report outages online.
+      phones: []
+    - name: Oakland County Water Resources Commissioner
+      url: https://www.oaklandcountymi.gov/government/water-resources-commissioner
+      description: Water and sewer systems, billing, and drainage.
+      phones:
+        - label: Main line
+          number: 248-858-0958
+        - label: Billing
+          number: 248-858-1110
+        - label: After-hours emergency
+          number: 248-624-6366
+
+- group: Internet Providers
+  intro: Availability varies by street. Check each provider's website with your address.
+  items:
+    - name: Spectrum
+      url: https://www.spectrum.com/
+      description: Cable internet, TV, and phone service.
+      phones: []
+    - name: AT&T Internet
+      url: https://www.att.com/internet/
+      description: Fiber and DSL internet service.
+      phones: []
+    - name: Farmington Area FiberCity
+      url: https://www.fhgov.com/fibercity/
+      description: The citywide fiber-optic network project, built by ArcLink Fiber. The city page has project updates and links to sign up.
+      phones: []
