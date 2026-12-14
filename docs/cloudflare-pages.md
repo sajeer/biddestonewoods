@@ -21,7 +21,7 @@ Operator checklist for publishing `https://biddestonewoods.us` (SPEC.md Section 
    | Build output directory | `site/public` |
    | Root directory | *(leave empty)* |
 
-4. Under **Environment variables**, add `HUGO_VERSION` = `0.171.2` for both Production and Preview. Keep this in step with the Hugo version used locally (`hugo version`).
+4. Under **Environment variables** (after creation: **Settings**, then **Variables and Secrets**), add a plain-text variable `HUGO_VERSION` = `0.171.2` for **both** Production and Preview. Without it, Cloudflare uses its default Hugo (0.147.7 in build image v3), which cannot build this site. Keep the value in step with the Hugo version used locally (`hugo version`). The Hugo version can only be set here, not in a repository file.
 5. Choose **Save and Deploy**. The first build should finish in under a minute. Open the `*.pages.dev` preview URL and check every page.
 
 ## 2. Custom domain and `www` redirect
@@ -57,4 +57,4 @@ All four headers must appear. If Cloudflare Web Analytics is added later, its sc
 | Build fails with "Photo privacy check failed" | A JPEG was added to `site/static` or `site/content`. Move it to `site/assets/gallery`. |
 | Build fails with "Missing alt text" | A gallery photo or news image has no description. Add it in Pages CMS. |
 | Build fails with "Document file not found" | `site/data/documents.yaml` lists a PDF that is not in `site/static/docs`. |
-| Build uses an old Hugo version | `HUGO_VERSION` is missing or misspelled in the Pages environment variables. |
+| Build log shows `hugo v0.147.7` and errors such as `can't evaluate field RawSummary` or "not compatible with this Hugo version" | `HUGO_VERSION` is missing, misspelled, or set only for the other environment (Production or Preview). Set it to `0.171.2` under **Settings**, **Variables and Secrets**, then open **Deployments** and choose **Retry deployment**. A new variable applies only to new builds. |

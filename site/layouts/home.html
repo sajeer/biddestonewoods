@@ -1,31 +1,46 @@
 {{ define "main" }}
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-inner">
     <h1>{{ .Title }}</h1>
     {{- with .Params.tagline }}
     <p class="lead">{{ . }}</p>
     {{- end }}
     <p class="actions">
-      <a class="btn btn-portal" href="{{ site.Params.portalURL }}">Resident Portal Login</a>
-      <a class="btn btn-secondary" href="/documents/">Documents and Bylaws</a>
+      <a class="btn btn-gold" href="{{ site.Params.portalURL }}">Resident portal login</a>
+      <a class="btn btn-quiet" href="/documents/">Documents and bylaws</a>
     </p>
   </div>
+  {{ partial "treeline.html" . }}
 </section>
 
-<section id="about" class="wrap prose">
-  <h2>About the neighborhood</h2>
-  {{ .Content }}
-</section>
+<div class="wrap home-about">
+  <section id="about" class="prose">
+    <h2>About the neighborhood</h2>
+    {{ .Content }}
+  </section>
+  {{- with .Params.facts }}
+  <aside class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title">At a glance</h2>
+    <dl>
+      {{- range . }}
+      <dt>{{ .label }}</dt>
+      <dd>{{ .value }}</dd>
+      {{- end }}
+    </dl>
+    <p class="board">Questions? <a href="mailto:{{ site.Params.boardEmail }}">Email the board</a></p>
+  </aside>
+  {{- end }}
+</div>
 
 {{- with first 3 (where site.RegularPages "Section" "news") }}
-<section class="wrap">
-  <h2>Latest news</h2>
-  <ul class="cards">
+<section class="wrap home-news" aria-labelledby="news-title">
+  <h2 id="news-title">Latest news</h2>
+  <ul class="entries">
     {{- range . }}
     {{ partial "news-card.html" . }}
     {{- end }}
   </ul>
-  <p><a href="/news/">All news</a></p>
+  <p class="more"><a href="/news/">All news</a></p>
 </section>
 {{- end }}
 {{ end }}

@@ -1,7 +1,9 @@
 {{ define "main" }}
-<section class="wrap">
-  <h1>{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <div class="intro">{{ .Content }}</div>
+  </header>
   <div class="faq">
     {{- range hugo.Data.faq }}
     <details>
@@ -10,6 +12,6 @@
     </details>
     {{- end }}
   </div>
-  <p>More questions? <a href="/contact/">Contact the board</a>.</p>
-</section>
+  <p class="more">Have another question? <a href="/contact/">Contact the board</a>.</p>
+</div>
 {{ end }}

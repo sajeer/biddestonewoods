@@ -1,7 +1,9 @@
 {{ define "main" }}
-<section class="wrap">
-  <h1>{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <div class="intro">{{ .Content }}</div>
+  </header>
   <ul class="documents">
     {{- range hugo.Data.documents }}
     {{- $file := .file }}
@@ -24,5 +26,5 @@
     </li>
     {{- end }}
   </ul>
-</section>
+</div>
 {{ end }}

@@ -1,37 +1,41 @@
 {{ define "main" }}
-<section class="wrap">
-  <h1>{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <div class="intro">{{ .Content }}</div>
+  </header>
   {{- range hugo.Data.services }}
-  <h2>{{ .group }}</h2>
-  {{- with .intro }}
-  <p class="meta">{{ . }}</p>
-  {{- end }}
-  <ul class="services">
-    {{- range .items }}
-    {{- $u := urls.Parse .url }}
-    {{- if ne $u.Scheme "https" }}{{ errorf "Local Services link must use https: %s" .url }}{{ end }}
-    <li class="card">
-      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
-      <p class="meta">{{ strings.TrimPrefix "www." $u.Host }}</p>
-      {{- with .description }}
-      <p>{{ . }}</p>
-      {{- end }}
-      {{- with .phones }}
-      <ul class="phones">
-        {{- range . }}
-        {{- $d := replaceRE `[^0-9]` "" .number }}
-        {{- if eq (len $d) 10 }}{{ $d = print "1" $d }}{{ end }}
-        <li>{{ .label }}: <a href="tel:+{{ $d }}">{{ .number }}</a></li>
-        {{- end }}
-      </ul>
-      {{- end }}
-    </li>
+  <section class="service-group">
+    <h2>{{ .group }}</h2>
+    {{- with .intro }}
+    <p class="note">{{ . }}</p>
     {{- end }}
-  </ul>
+    <ul class="services">
+      {{- range .items }}
+      {{- $u := urls.Parse .url }}
+      {{- if ne $u.Scheme "https" }}{{ errorf "Local Services link must use https: %s" .url }}{{ end }}
+      <li class="service">
+        <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+        <p class="host">{{ strings.TrimPrefix "www." $u.Host }}</p>
+        {{- with .description }}
+        <p>{{ . }}</p>
+        {{- end }}
+        {{- with .phones }}
+        <ul class="phones">
+          {{- range . }}
+          {{- $d := replaceRE `[^0-9]` "" .number }}
+          {{- if eq (len $d) 10 }}{{ $d = print "1" $d }}{{ end }}
+          <li><span>{{ .label }}</span> <a href="tel:+{{ $d }}">{{ .number }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
   {{- end }}
   {{- with .Params.reviewed }}
-  <p class="meta">Links and phone numbers last checked <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "January 2, 2006" . }}</time>. Please tell the board about any changes.</p>
+  <p class="meta checked">Links and phone numbers last checked <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "January 2, 2006" . }}</time>. If something has changed, please tell the board.</p>
   {{- end }}
-</section>
+</div>
 {{ end }}

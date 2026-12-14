@@ -1,13 +1,29 @@
+{{- /*
+  Responsive header without JavaScript.
+  Tablets and desktops (48rem and wider): full menu row.
+  Phones: a "Menu" button (native <details>) opens a dropdown list.
+  Only one of the two menus is displayed at a time (display: none hides the other from screen readers).
+*/ -}}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">Biddestone Woods</a>
-    <nav aria-label="Main">
+    <a class="brand" href="/"><svg viewBox="0 0 40 100" aria-hidden="true" focusable="false"><path class="fir" d="M20 0 29 22h-4l9 22h-6l10 26H23v30h-6V70H2l10-26H6l9-22h-4z"/></svg>Biddestone Woods</a>
+    <nav class="nav-desktop" aria-label="Main">
       <ul class="nav">
         {{- range site.Menus.main }}
         <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
         {{- end }}
       </ul>
     </nav>
-    <a class="btn btn-portal" href="{{ site.Params.portalURL }}">Resident Portal Login</a>
+    <details class="nav-mobile">
+      <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          {{- range site.Menus.main }}
+          <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </details>
+    <a class="btn btn-gold btn-portal" href="{{ site.Params.portalURL }}">Resident portal login</a>
   </div>
 </header>

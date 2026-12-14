@@ -69,6 +69,19 @@ content:
       - name: description
         label: Search engine description
         type: text
+      - name: facts
+        label: At a glance (short facts beside the overview)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label (for example Homes)
+            type: string
+            required: true
+          - name: value
+            label: Value (for example 30)
+            type: string
+            required: true
       - name: body
         label: Neighborhood overview
         type: rich-text

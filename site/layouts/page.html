@@ -1,17 +1,22 @@
 {{ define "main" }}
-<article class="wrap prose">
-  <h1>{{ .Title }}</h1>
-  {{- if eq .Section "news" }}
-  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
-  {{- with .Params.image }}
-  <figure class="lead-image">
-    {{ partial "image.html" (dict "src" . "alt" ($.Params.image_alt | default "") "size" "1200x675" "full" true) }}
-  </figure>
-  {{- end }}
-  {{- end }}
-  {{ .Content }}
-  {{- if eq .File.ContentBaseName "contact" }}
-  <p class="contact-email"><a class="btn" href="mailto:{{ site.Params.boardEmail }}">Email {{ site.Params.boardEmail }}</a></p>
-  {{- end }}
+<article class="wrap">
+  <div class="prose">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "news" }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+    {{- with .Params.image }}
+    <figure class="lead-image">
+      {{ partial "image.html" (dict "src" . "alt" ($.Params.image_alt | default "") "size" "1200x675" "full" true) }}
+    </figure>
+    {{- end }}
+    {{- end }}
+    <div class="body">{{ .Content }}</div>
+    {{- if eq .File.ContentBaseName "contact" }}
+    <p class="contact-email"><a class="btn" href="mailto:{{ site.Params.boardEmail }}">Email {{ site.Params.boardEmail }}</a></p>
+    {{- end }}
+    {{- if eq .Section "news" }}
+    <p class="more"><a href="/news/">All news</a></p>
+    {{- end }}
+  </div>
 </article>
 {{ end }}

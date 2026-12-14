@@ -1,6 +1,12 @@
 baseURL = "https://biddestonewoods.us/"
 title = "Biddestone Woods"
 enableRobotsTXT = true
+
+# Templates use .RawSummary (Hugo 0.169+) and hugo.Data (0.156+). Cloudflare Pages defaults to an older
+# Hugo, so set HUGO_VERSION in the Pages dashboard (docs/cloudflare-pages.md). This makes a wrong
+# version report itself clearly in the build log.
+[module.hugoVersion]
+  min = "0.169.0"
 disableKinds = ["taxonomy", "term"]
 
 [params]

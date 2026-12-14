@@ -1,15 +1,17 @@
 {{ define "main" }}
-<section class="wrap">
-  <h1>{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <div class="intro">{{ .Content }}</div>
+  </header>
   {{- with .Pages }}
-  <ul class="cards">
+  <ul class="entries">
     {{- range . }}
     {{ partial "news-card.html" . }}
     {{- end }}
   </ul>
   {{- else }}
-  <p>No notices yet.</p>
+  <p class="empty">No notices yet. New notices from the board will appear here.</p>
   {{- end }}
-</section>
+</div>
 {{ end }}

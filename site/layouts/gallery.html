@@ -1,7 +1,9 @@
 {{ define "main" }}
-<section class="wrap">
-  <h1>{{ .Title }}</h1>
-  <div class="prose">{{ .Content }}</div>
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    <div class="intro">{{ .Content }}</div>
+  </header>
   {{- with .Params.photos }}
   <ul class="gallery">
     {{- range . }}
@@ -16,7 +18,7 @@
     {{- end }}
   </ul>
   {{- else }}
-  <p>Photos are coming soon.</p>
+  <p class="empty">Photos of the entrance, streets, and common areas will be added here soon.</p>
   {{- end }}
-</section>
+</div>
 {{ end }}
