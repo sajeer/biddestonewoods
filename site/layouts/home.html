@@ -1,5 +1,13 @@
 {{ define "main" }}
 <section class="hero">
+  {{- with resources.Get "images/aerial.png" }}
+  {{- $sm := .Resize "600x webp q55" }}
+  {{- $lg := .Resize (printf "%dx webp q55" .Width) }}
+  <img class="hero-bg" src="{{ $lg.RelPermalink }}"
+    srcset="{{ $sm.RelPermalink }} {{ $sm.Width }}w, {{ $lg.RelPermalink }} {{ $lg.Width }}w"
+    sizes="100vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}"
+    alt="" decoding="async" fetchpriority="high">
+  {{- end }}
   <div class="wrap hero-inner">
     <h1>{{ .Title }}</h1>
     {{- with .Params.tagline }}

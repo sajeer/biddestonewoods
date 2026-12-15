@@ -151,7 +151,12 @@ h1, h2, h3, p, li, dd, figcaption, summary { overflow-wrap: anywhere; }
 }
 
 /* ---------- Hero: the hemlock band and treeline ---------- */
-.hero { background: var(--hemlock); color: var(--on-hemlock); }
+.hero { background: var(--hemlock); color: var(--on-hemlock); position: relative; isolation: isolate; overflow: hidden; }
+/* Aerial photo of Biddestone Ln under a hemlock wash. The wash is at least
+   85% opaque so text keeps AA contrast over the brightest roof. */
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(0.7); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom, rgb(31 59 45 / 0.86), rgb(31 59 45 / 0.9) 70%, var(--hemlock)); }
 .hero-inner { padding-top: 2.5rem; padding-bottom: 1rem; }
 .hero h1 {
   font-size: clamp(2.6rem, 10vw, 5rem); line-height: 1; letter-spacing: -0.015em;
@@ -264,12 +269,13 @@ article.wrap h1 { margin-bottom: 0.4rem; }
 .footer-inner { display: grid; gap: 1rem 2rem; padding-top: 2rem; padding-bottom: 2.25rem; }
 @media (min-width: 48rem) { .footer-inner { grid-template-columns: 1fr auto; align-items: end; } }
 .site-footer p { margin: 0; }
+.site-footer .credit { font-size: 0.9rem; margin-top: 0.5rem; }
 .site-footer .org { color: var(--on-hemlock); font-weight: 700; font-size: 1.15rem; }
 .site-footer a { color: var(--on-hemlock); display: inline-block; padding: 0.55rem 0; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media print {
-  .site-header, .site-footer, .treeline, .hero .actions { display: none; }
+  .site-header, .site-footer, .treeline, .hero .actions, .hero-bg, .hero::before { display: none; }
   .hero { background: none; color: #000; }
 }
 

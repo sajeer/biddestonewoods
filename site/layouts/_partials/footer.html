@@ -3,6 +3,9 @@
     <div>
       <p class="org">Biddestone Woods Homeowners Association</p>
       <p>Farmington Hills, Michigan</p>
+      {{- with site.Params.imageryCredit }}
+      <p class="credit">{{ . }}</p>
+      {{- end }}
     </div>
     <div>
       <p><a href="mailto:{{ site.Params.boardEmail }}">{{ site.Params.boardEmail }}</a></p>
