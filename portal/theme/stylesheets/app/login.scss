@@ -1,0 +1,31 @@
+// Cohesive private resident login screen (login_required: true) matching biddestonewoods.us.
+
+.login-fullpage {
+  background-color: var(--t-BiddestoneWoods-color-surface-page);
+
+  .login-left-side {
+    background-color: var(--t-BiddestoneWoods-color-surface-raised);
+    border: 1px solid var(--t-BiddestoneWoods-color-border-rule);
+    border-top: 4px solid var(--t-BiddestoneWoods-color-band-hemlock);
+    border-radius: var(--d-border-radius);
+  }
+
+  .login-title {
+    font-family: var(--heading-font-family);
+    color: var(--t-BiddestoneWoods-color-text-ink);
+  }
+
+  .login-subheader {
+    color: var(--t-BiddestoneWoods-color-text-muted);
+  }
+}
+
+.static-login {
+  .body-page {
+    background-color: var(--t-BiddestoneWoods-color-surface-raised);
+    border: 1px solid var(--t-BiddestoneWoods-color-border-rule);
+    border-top: 4px solid var(--t-BiddestoneWoods-color-band-hemlock);
+    border-radius: var(--d-border-radius);
+    padding: var(--space-6);
+  }
+}

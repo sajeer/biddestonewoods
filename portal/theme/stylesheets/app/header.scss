@@ -1,0 +1,57 @@
+// Hemlock top header band with 3px goldenrod rule and subtle Public Site link.
+
+.d-header {
+  background-color: var(--t-BiddestoneWoods-color-band-hemlock);
+  border-bottom: 3px solid var(--t-BiddestoneWoods-color-accent-gold);
+  box-shadow: none;
+
+  #site-text-logo {
+    color: var(--t-BiddestoneWoods-color-text-on-hemlock);
+    font-family: var(--heading-font-family);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .title a:focus-visible,
+  .icon:focus-visible,
+  .bw-public-link:focus-visible {
+    outline: 3px solid var(--t-BiddestoneWoods-color-accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+.bw-public-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  margin-inline-end: var(--space-1);
+  border: 1px solid var(--t-BiddestoneWoods-color-text-on-hemlock-muted);
+  border-radius: var(--d-border-radius);
+  color: var(--t-BiddestoneWoods-color-text-on-hemlock);
+  font-size: var(--font-down-1);
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--t-BiddestoneWoods-color-band-hemlock-hover);
+    border-color: var(--t-BiddestoneWoods-color-accent-gold);
+    color: var(--t-BiddestoneWoods-color-text-on-hemlock);
+  }
+
+  &__icon {
+    font-size: var(--font-down-2);
+    opacity: 0.85;
+  }
+
+  @include viewport.until(sm) {
+    padding: var(--space-1) var(--space-2);
+
+    &__label {
+      display: none;
+    }
+  }
+}

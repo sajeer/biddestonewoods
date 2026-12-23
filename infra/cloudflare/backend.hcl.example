@@ -1,0 +1,11 @@
+# Copy to infra/cloudflare/backend.hcl (gitignored) and replace <CF_ACCOUNT_ID>.
+# Initialize with:
+#   tofu init -backend-config=backend.hcl
+# Supply R2 credentials via AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY env vars
+# (using an R2 API token scoped to Object Read & Write on biddestone-tfstate).
+
+bucket = "biddestone-tfstate"
+
+endpoints = {
+  s3 = "https://<CF_ACCOUNT_ID>.r2.cloudflarestorage.com"
+}

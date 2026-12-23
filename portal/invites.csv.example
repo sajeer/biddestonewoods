@@ -1,0 +1,8 @@
+email,groups,topic_id
+lot01.board.president@example.com,residents;leadership;household_voters,
+lot01.partner@example.com,residents,
+lot02.board.treasurer@example.com,residents;leadership;household_voters,
+lot02.partner@example.com,residents,
+lot03.voter@example.com,residents;household_voters,
+lot03.resident2@example.com,residents,
+lot04.voter@example.com,residents;household_voters,

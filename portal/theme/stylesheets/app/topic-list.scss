@@ -1,0 +1,55 @@
+// Clean editorial topic rows and category cards matching biddestonewoods.us rules.
+
+.topic-list {
+  .topic-list-header tr {
+    border-bottom: 2px solid var(--t-BiddestoneWoods-color-band-hemlock);
+  }
+
+  .topic-list-item {
+    border-bottom: 1px solid var(--t-BiddestoneWoods-color-border-rule);
+
+    .main-link a.title {
+      font-family: var(--heading-font-family);
+      font-weight: 700;
+      color: var(--t-BiddestoneWoods-color-text-ink);
+
+      &:hover {
+        color: var(--t-BiddestoneWoods-color-accent-moss);
+      }
+    }
+
+    &.visited .main-link a.title:not(.badge-notification) {
+      color: var(--t-BiddestoneWoods-color-text-muted);
+    }
+  }
+}
+
+.category-list {
+  tbody .category {
+    border-bottom: 1px solid var(--t-BiddestoneWoods-color-border-rule);
+  }
+
+  .category-name {
+    font-family: var(--heading-font-family);
+    font-weight: 700;
+  }
+}
+
+.category-box {
+  background-color: var(--t-BiddestoneWoods-color-surface-raised);
+  border: 1px solid var(--t-BiddestoneWoods-color-border-rule);
+  border-radius: var(--d-border-radius);
+}
+
+.topic-post article {
+  border-top-color: var(--t-BiddestoneWoods-color-border-rule);
+}
+
+.topic-body .cooked {
+  line-height: 1.68;
+
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+}

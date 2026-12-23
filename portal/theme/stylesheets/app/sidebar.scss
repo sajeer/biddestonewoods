@@ -1,0 +1,16 @@
+// Raised birch-paper sidebar with lichen rules and moss active states.
+
+.sidebar-wrapper {
+  background-color: var(--t-BiddestoneWoods-color-surface-raised);
+  border-inline-end: 1px solid var(--t-BiddestoneWoods-color-border-rule);
+}
+
+.sidebar-section-wrapper {
+  border-bottom-color: var(--t-BiddestoneWoods-color-border-rule);
+}
+
+.sidebar-section-header-text {
+  color: var(--t-BiddestoneWoods-color-text-muted);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}

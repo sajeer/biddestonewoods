@@ -10,8 +10,10 @@
 app.yml
 portal/app.yml
 
-# Real invite lists (only invites.csv.example is committed)
-portal/invites.csv
+# Real invite lists & any resident CSVs (only portal/invites.csv.example is committed)
+*.csv
+**/*.csv
+!portal/invites.csv.example
 
 # Tunnel config with real IDs (only config.yml.example is committed)
 portal/tunnel/config.yml
@@ -23,6 +25,15 @@ site/resources/_gen/
 
 # Logs
 *.log
+
+# OpenTofu / Terraform state, plugin cache, and local secret/override files
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/terraform.tfvars
+**/*.auto.tfvars
+**/backend.hcl
+**/imports.override.tf
 
 # Editor and OS files
 .vscode/

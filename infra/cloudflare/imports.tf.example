@@ -1,0 +1,106 @@
+# Example import blocks for adopting already-created live Cloudflare resources
+# with ZERO destructive recreation.
+#
+# Copy to infra/cloudflare/imports.override.tf (gitignored), replace placeholders
+# with your real Cloudflare IDs, run `tofu plan` -> `tofu apply`, then delete
+# imports.override.tf once resources are imported into remote R2 state.
+
+import {
+  to = cloudflare_pages_project.public_site
+  id = "<ACCOUNT_ID>/biddestonewoods"
+}
+
+import {
+  to = cloudflare_pages_domain.apex
+  id = "<ACCOUNT_ID>/biddestonewoods/biddestonewoods.us"
+}
+
+import {
+  to = cloudflare_zone_setting.ssl_automatic_mode
+  id = "<ZONE_ID>/ssl_automatic_mode"
+}
+
+import {
+  to = cloudflare_zone_setting.ssl
+  id = "<ZONE_ID>/ssl"
+}
+
+import {
+  to = cloudflare_zone_setting.always_use_https
+  id = "<ZONE_ID>/always_use_https"
+}
+
+import {
+  to = cloudflare_ruleset.www_redirect
+  id = "zones/<ZONE_ID>/<REDIRECT_RULESET_ID>"
+}
+
+import {
+  to = cloudflare_ruleset.discourse_config
+  id = "zones/<ZONE_ID>/<CONFIG_RULESET_ID>"
+}
+
+import {
+  to = cloudflare_zero_trust_tunnel_cloudflared.portal
+  id = "<ACCOUNT_ID>/<TUNNEL_ID>"
+}
+
+import {
+  to = cloudflare_zero_trust_tunnel_cloudflared_config.portal
+  id = "<ACCOUNT_ID>/<TUNNEL_ID>"
+}
+
+import {
+  to = cloudflare_zero_trust_access_application.portal_admin
+  id = "accounts/<ACCOUNT_ID>/<ACCESS_APP_ID>"
+}
+
+import {
+  to = cloudflare_dns_record.www
+  id = "<ZONE_ID>/<WWW_DNS_RECORD_ID>"
+}
+
+import {
+  to = cloudflare_dns_record.portal
+  id = "<ZONE_ID>/<PORTAL_DNS_RECORD_ID>"
+}
+
+import {
+  to = cloudflare_email_routing_rule.board
+  id = "<ZONE_ID>/<BOARD_RULE_ID>"
+}
+
+import {
+  to = cloudflare_email_routing_rule.admin
+  id = "<ZONE_ID>/<ADMIN_RULE_ID>"
+}
+
+import {
+  to = cloudflare_r2_bucket.discourse_backups
+  id = "<ACCOUNT_ID>/biddestone-discourse-backups/default"
+}
+
+import {
+  to = cloudflare_notification_policy.tunnel_health
+  id = "<ACCOUNT_ID>/<TUNNEL_HEALTH_ALERT_ID>"
+}
+
+import {
+  to = cloudflare_notification_policy.free_tier_budget
+  id = "<ACCOUNT_ID>/<BUDGET_ALERT_ID>"
+}
+
+import {
+  to = cloudflare_notification_policy.r2_storage_quota
+  id = "<ACCOUNT_ID>/<R2_STORAGE_ALERT_ID>"
+}
+
+import {
+  to = cloudflare_notification_policy.r2_class_a_quota
+  id = "<ACCOUNT_ID>/<R2_CLASS_A_ALERT_ID>"
+}
+
+import {
+  to = cloudflare_notification_policy.r2_class_b_quota
+  id = "<ACCOUNT_ID>/<R2_CLASS_B_ALERT_ID>"
+}

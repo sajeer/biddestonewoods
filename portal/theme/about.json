@@ -1,0 +1,45 @@
+{
+  "name": "Biddestone Woods",
+  "component": false,
+  "authors": "Biddestone Woods HOA",
+  "about_url": "https://biddestonewoods.us",
+  "license_url": null,
+  "theme_version": "1.0.0",
+  "minimum_discourse_version": null,
+  "maximum_discourse_version": null,
+  "assets": {},
+  "color_schemes": {
+    "Biddestone Birch": {
+      "primary": "22261f",
+      "secondary": "f4f5f0",
+      "tertiary": "2e5e3f",
+      "quaternary": "1f3b2d",
+      "header_background": "1f3b2d",
+      "header_primary": "eef1e8",
+      "highlight": "d9a21b",
+      "danger": "a63a2a",
+      "success": "2e5e3f",
+      "love": "b85c4a",
+      "selected": "e5e8df",
+      "hover": "ebeee6"
+    },
+    "Biddestone Pine": {
+      "primary": "e4e8df",
+      "secondary": "111813",
+      "tertiary": "a9d3ae",
+      "quaternary": "e3b53f",
+      "header_background": "1a2e22",
+      "header_primary": "e9ede4",
+      "highlight": "e3b53f",
+      "danger": "e06c58",
+      "success": "7db889",
+      "love": "e08272",
+      "selected": "1f2c23",
+      "hover": "18211b"
+    }
+  },
+  "modifiers": {
+    "svg_icons": ["arrow-up-right-from-square"]
+  },
+  "screenshots": []
+}

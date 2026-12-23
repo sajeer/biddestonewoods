@@ -1,0 +1,17 @@
+networks:
+  biddestone_net:
+    name: biddestone_net
+    driver: bridge
+
+services:
+  # Dedicated Cloudflare Zero-Trust Outbound Tunnel (Zero exposed host ports)
+  # Pinned release tag for predictable upgrades — update explicitly when upgrading.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    container_name: biddestone_tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    networks:
+      - biddestone_net

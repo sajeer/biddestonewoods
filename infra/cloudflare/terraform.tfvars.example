@@ -1,0 +1,29 @@
+# Copy to infra/cloudflare/terraform.tfvars (gitignored) and replace placeholders.
+# NEVER commit terraform.tfvars — store a backup copy in your shared 2-admin HOA vault.
+
+cloudflare_account_id = "replace-with-cloudflare-account-id"
+cloudflare_zone_id    = "replace-with-cloudflare-zone-id"
+github_owner          = "replace-with-github-owner"
+github_repo           = "biddestonewoods"
+hugo_version          = "0.171.2"
+
+# Zero Trust One-Time PIN IdP UUID (from: cf zero-trust identity-providers list)
+onetimepin_idp_id = "replace-with-onetimepin-idp-uuid"
+
+# Admin emails authorized for Cloudflare Access OTP on community.biddestonewoods.us/admin*
+admin_emails = [
+  "admin@biddestonewoods.us",
+]
+
+# Email addresses notified by Tunnel Health, $1 Budget, and R2 free-tier alerts
+alert_emails = [
+  "admin@biddestonewoods.us",
+  "replace-with-operator@example.com",
+]
+
+# Verified Cloudflare Email Routing destination addresses
+board_forward_email     = "replace-with-leadership@example.com"
+admin_forward_email     = "replace-with-admin@example.com"
+president_forward_email = "replace-with-president@example.com"
+secretary_forward_email = "replace-with-secretary@example.com"
+treasurer_forward_email = "replace-with-treasurer@example.com"

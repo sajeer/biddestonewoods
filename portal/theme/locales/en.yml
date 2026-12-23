@@ -1,0 +1,13 @@
+en:
+  theme_metadata:
+    description: "Birch, hemlock, and goldenrod theme matching the Biddestone Woods public website (biddestonewoods.us)."
+    settings:
+      public_site_url: "URL for the Public Site link shown in the top menu, side menu, and footer."
+      public_site_label: "Visible text for the Public Site link."
+  header:
+    public_site_title: "Return to the Biddestone Woods public website"
+  footer:
+    tagline: "Private Resident Portal"
+    nav_label: "Biddestone Woods Public Website"
+    documents_label: "HOA Documents"
+    contact_label: "Contact Board"

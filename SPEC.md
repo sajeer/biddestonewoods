@@ -313,9 +313,9 @@ Cloudflare dashboard settings for the `community` subdomain: Rocket Loader off a
 | Group | Members | Permissions |
 |---|---|---|
 | Admins | 1 to 3 maintainers | Full admin. Also gated by Cloudflare Access. |
-| `leadership` (plus Moderator) | 3 to 7 board members | Create and pin topics in Leadership Updates, Newsletters, and Neighborhood Polls. Mark solutions in Q&A. Access to the private Leadership Drafts category. |
-| `household_voters` | Exactly 1 designated adult per lot (30 accounts) | Eligible for official one-vote-per-household polls. |
-| `residents` | All verified residents | Read everything, post in Community Q&A, reply where allowed, upload photos, vote in general polls. |
+| `leadership` (plus Moderator) | 3 to 7 board members | Create and pin topics in Leadership Updates, Newsletters, and Neighborhood Polls. Mark solutions in Q&A (`accept_all_solutions_allowed_groups`). Access to the private Leadership Drafts category. Authorize new resident email addresses via **Profile → Invites** (`/my/invited`). Visible, mentionable, and messageable by all signed-in residents. |
+| `household_voters` | Exactly 1 designated adult per lot (30 accounts) | Eligible for official one-vote-per-household polls. Mentionable/messageable by staff only; roster visible to staff only. |
+| `residents` | All verified residents | Read everything, post in Community Q&A / Events / Alerts / Site Feedback, reply where allowed, upload photos, vote in general polls. Mentionable/messageable by staff only so residents cannot mass-ping the entire neighborhood. |
 
 ### 5.6 Categories
 
@@ -329,22 +329,30 @@ Cloudflare dashboard settings for the `community` subdomain: Rocket Loader off a
 
 Remove or hide the default Staff, Lounge, and Uncategorized categories from resident view if unused.
 
-### 5.7 Login and Access Settings
+### 5.7 Pre-Authorized Email Access, Login & Required First-Login Profile Fields
 
 | Setting | Value |
 |---|---|
 | `login_required` | true |
 | `invite_only` | true |
-| `allow_new_registrations` | true (required for invites to be redeemed; `invite_only` blocks public sign-up) |
+| `allow_new_registrations` | true (required for pre-authorized email invites to be redeemed; `invite_only` blocks public sign-up) |
+| `email_editable` | false (prevents residents from changing their account email to an unapproved address) |
 | `enable_local_logins_via_email` | true |
 | `must_approve_users` | false |
+| `invite_allowed_groups` | Admins, Moderators, and `leadership` only (removes Trust Level 2 so residents cannot invite outsiders) |
 | `max_invites_per_day` | 0 for non-staff |
+| `invite_link_max_redemptions_limit` | 1 (single-use defense-in-depth; leadership always sends email-bound invites) |
 | `hide_user_profiles_from_public` | true |
 | `allow_index_in_robots_txt` | false |
 | `strip_image_metadata` | true (removes EXIF GPS from uploads) |
 
+- **Pre-authorized email access only:** Public self-signup is blocked. Only email addresses explicitly pre-authorized via an **email-bound Discourse invite** (locked to that exact email address) can create an account or sign in. Cloudflare Access stays scoped to `/admin*` (keeping well within Cloudflare Zero Trust's 50-seat free tier).
+- **Leadership self-service authorization:** Board members in `leadership` (with Moderator role) add new resident emails directly from **Profile → Invites (`/my/invited`)** without needing `/admin` or Cloudflare Access, assigning `residents` (and `household_voters` for the designated lot voter). Admins can also bulk-authorize emails from a local CSV at `/admin/users` → Invites or via `portal/scripts/authorize-emails.rb`. `portal/invites.csv.example` contains only the header and fake rows.
+- **Required first-login profile fields (`UserField`):** Two native Discourse custom user fields are configured with `requirement: for_all_users`, `show_on_signup: true`, `editable: true`, and **Board/Staff-only privacy** (`show_on_profile: false`, `show_on_user_card: false`, `searchable: false`):
+  1. **Street Address** — resident's Biddestone Woods street address.
+  2. **Contact Phone Number** — resident's primary phone number for HOA contact.
+  Discourse requires both fields on the invite redemption form and natively redirects any existing user missing either field to their profile (`redirect_to_profile_if_required`) before they can browse the portal.
 - **Passwordless login:** Enable the email login method that the installed version provides (email link or email code). Verify whether password login can be hidden while email login remains. If it cannot, document email login as the primary method and report the limitation.
-- **Onboarding:** Admins bulk-invite residents from a CSV at `/admin/users` under Invites, assigning `residents`, `household_voters`, and `leadership` groups in the CSV. `portal/invites.csv.example` contains only the header and fake rows.
 
 ### 5.8 Photo Galleries and Polls
 - `max_image_size_kb`: 10240. `authorized_extensions` includes `jpg|jpeg|png|gif|heic|webp`.
@@ -356,14 +364,15 @@ Remove or hide the default Staff, Lounge, and Uncategorized categories from resi
 
 ### 5.9 Dual-Channel Newsletters
 - **Channel 1, web archive:** Newsletters are published as topics in the Newsletters category at `/c/newsletters`.
-- **Channel 2, email:** Set `default_categories_watching_first_post` to Newsletters and Leadership Updates. Configure this before sending invites. If residents already exist, apply the setting to existing users when prompted.
+- **Channel 2, email:** Set `default_categories_watching_first_post` to Newsletters (optionally also Leadership Updates if daily volume stays under Brevo's 300/day free limit). Configure this before sending invites. If residents already exist, apply the setting to existing users when prompted.
 - **Workflow:** Draft in Leadership Drafts, then move the topic to Newsletters to publish. Moving the topic triggers the email to all residents.
 - **Digest:** `default_email_digest_frequency` set to weekly for activity in other categories.
 - **Capacity check:** One newsletter to 100 residents plus login emails and notifications must stay under the Brevo limit of 300 emails per day. Document this limit for the board.
 
 ### 5.10 Acceptance Criteria
 - `https://community.biddestonewoods.us` loads over HTTPS with no warnings. Logged-out visitors see only the login page.
-- An invited test resident receives the invite, signs in without a password, and cannot see Leadership Drafts or post in Leadership Updates.
+- An invited test resident receives an email-bound invite, must provide their Street Address and Contact Phone Number before proceeding into the portal (visible only to staff/board, not other residents), signs in without a password, cannot change their email address, cannot invite others, and cannot see Leadership Drafts or post in Leadership Updates.
+- A `@leadership` board member (Moderator) can pre-authorize a new neighbor's email from `/my/invited` without needing `/admin`.
 - A leadership test account publishes an update with three photos. The test resident receives it by email within five minutes. The downloaded photos contain no GPS data.
 - A household-limited poll rejects a vote from a resident not in `household_voters`.
 - A Q&A answer can be marked as solved.

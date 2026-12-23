@@ -1,0 +1,19 @@
+// Birch, Hemlock, and Goldenrod tokens matching biddestonewoods.us (site/assets/css/main.css).
+// Values use light-dark() directly per Discourse theme token conventions.
+
+:root {
+  --t-BiddestoneWoods-color-surface-page: light-dark(#f4f5f0, #111813);
+  --t-BiddestoneWoods-color-surface-raised: light-dark(#fbfbf8, #18211b);
+  --t-BiddestoneWoods-color-text-ink: light-dark(#22261f, #e4e8df);
+  --t-BiddestoneWoods-color-text-muted: light-dark(#55604f, #a7b1a2);
+  --t-BiddestoneWoods-color-border-rule: light-dark(#d5dacc, #2e3a31);
+  --t-BiddestoneWoods-color-accent-moss: light-dark(#2e5e3f, #a9d3ae);
+  --t-BiddestoneWoods-color-band-hemlock: light-dark(#1f3b2d, #1a2e22);
+  --t-BiddestoneWoods-color-band-hemlock-hover: light-dark(#2c4d3b, #24402f);
+  --t-BiddestoneWoods-color-text-on-hemlock: light-dark(#eef1e8, #e9ede4);
+  --t-BiddestoneWoods-color-text-on-hemlock-muted: light-dark(#c4cfbc, #b9c5b2);
+  --t-BiddestoneWoods-color-accent-gold: light-dark(#d9a21b, #e3b53f);
+  --t-BiddestoneWoods-color-accent-gold-hover: light-dark(#e2b23b, #ecc662);
+  --t-BiddestoneWoods-color-text-on-gold: light-dark(#1b2a20, #18120a);
+  --t-BiddestoneWoods-color-outline-focus: light-dark(#1f3b2d, #e3b53f);
+}

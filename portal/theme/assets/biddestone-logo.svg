@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 48" width="280" height="48" role="img" aria-label="Biddestone Woods">
+  <g transform="translate(4, 4) scale(0.4)">
+    <path fill="#d9a21b" d="M20 0 29 22h-4l9 22h-6l10 26H23v30h-6V70H2l10-26H6l9-22h-4z"/>
+  </g>
+  <text x="30" y="32" fill="#eef1e8" font-family="Palatino Linotype, Palatino, Book Antiqua, Georgia, serif" font-size="23" font-weight="700" letter-spacing="0.3">Biddestone Woods</text>
+</svg>

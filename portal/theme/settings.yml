@@ -1,0 +1,7 @@
+public_site_url:
+  type: string
+  default: "https://biddestonewoods.us"
+
+public_site_label:
+  type: string
+  default: "Public Site"

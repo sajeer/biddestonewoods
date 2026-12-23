@@ -1,0 +1,55 @@
+// Editorial typography, accessible focus rings, and goldenrod primary actions.
+
+body {
+  background-color: var(--t-BiddestoneWoods-color-surface-page);
+  color: var(--t-BiddestoneWoods-color-text-ink);
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--t-BiddestoneWoods-color-outline-focus);
+  outline-offset: 2px;
+}
+
+.btn-primary,
+#create-topic.btn-default {
+  background-color: var(--t-BiddestoneWoods-color-accent-gold);
+  color: var(--t-BiddestoneWoods-color-text-on-gold);
+  border: 1px solid transparent;
+  font-weight: 700;
+
+  .d-icon {
+    color: var(--t-BiddestoneWoods-color-text-on-gold);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--t-BiddestoneWoods-color-accent-gold-hover);
+    color: var(--t-BiddestoneWoods-color-text-on-gold);
+
+    .d-icon {
+      color: var(--t-BiddestoneWoods-color-text-on-gold);
+    }
+  }
+}
+
+.nav-pills > li > a {
+  border-radius: var(--d-border-radius);
+  font-weight: 600;
+
+  &.active {
+    background-color: transparent;
+    color: var(--t-BiddestoneWoods-color-text-ink);
+    border-bottom: 3px solid var(--t-BiddestoneWoods-color-band-hemlock);
+    border-radius: 0;
+  }
+}
+
+// Raised paper surfaces for composer, modals, menus, and topic cards
+#reply-control,
+.modal-inner-container,
+.d-modal__container,
+.menu-panel {
+  background-color: var(--t-BiddestoneWoods-color-surface-raised);
+  border-color: var(--t-BiddestoneWoods-color-border-rule);
+}
