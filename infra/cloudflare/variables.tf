@@ -129,7 +129,7 @@ variable "r2_location_hint" {
 }
 
 variable "r2_storage_alert_gb" {
-  description = "R2 storage alert threshold in GB (free tier is 10 GB/month)."
+  description = "R2 storage alert threshold in GB (free tier is 10 GB/month; converted to bytes for Cloudflare's r2_storage billing_usage_alert filter)."
   type        = string
   default     = "8"
 }

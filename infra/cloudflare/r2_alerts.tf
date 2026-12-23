@@ -48,7 +48,8 @@ resource "cloudflare_notification_policy" "r2_storage_quota" {
 
   filters = {
     product = ["r2_storage"]
-    limit   = [var.r2_storage_alert_gb]
+    # Cloudflare's billing_usage_alert evaluates r2_storage limits in bytes, not GB.
+    limit = [format("%.0f", tonumber(var.r2_storage_alert_gb) * 1000000000)]
   }
 
   mechanisms = {
