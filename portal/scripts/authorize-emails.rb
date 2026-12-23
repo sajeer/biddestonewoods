@@ -9,16 +9,19 @@
 #   board.member@example.com,residents;household_voters;leadership
 #
 # Usage (from WSL 2 Ubuntu or Linux):
-#   # Preview first (no invites created or emails sent):
-#   docker exec -i -e DRY_RUN=1 app rails runner /tmp/authorize-emails.rb < portal/invites.local.csv
-#
-#   # Create invites without sending email yet (inspect links first):
-#   docker exec -i -e SKIP_EMAIL=1 app rails runner - < <(cat portal/scripts/authorize-emails.rb)
-#
-#   # Recommended — pass CSV file path copied to container /tmp/invites.csv:
+#   # 1. Copy CSV file into the container:
 #   docker cp ~/biddestone-woods/portal/invites.local.csv app:/tmp/invites.local.csv
-#   docker exec -e CSV_PATH=/tmp/invites.local.csv -e DRY_RUN=1 app rails runner - < ~/biddestone-woods/portal/scripts/authorize-emails.rb
-#   docker exec -e CSV_PATH=/tmp/invites.local.csv app rails runner - < ~/biddestone-woods/portal/scripts/authorize-emails.rb
+#
+#   # 2. Preview first (no invites created or emails sent):
+#   docker exec -i -e CSV_PATH=/tmp/invites.local.csv -e DRY_RUN=1 app rails runner - < ~/biddestone-woods/portal/scripts/authorize-emails.rb
+#
+#   # 3. Optional — create invites without sending email yet (inspect links first):
+#   docker exec -i -e CSV_PATH=/tmp/invites.local.csv -e SKIP_EMAIL=1 app rails runner - < ~/biddestone-woods/portal/scripts/authorize-emails.rb
+#
+#   # 4. Apply live and send invitation emails:
+#   docker exec -i -e CSV_PATH=/tmp/invites.local.csv app rails runner - < ~/biddestone-woods/portal/scripts/authorize-emails.rb
+#
+#   # 5. Clean up temporary CSV inside the container:
 #   docker exec app rm -f /tmp/invites.local.csv
 
 require "csv"

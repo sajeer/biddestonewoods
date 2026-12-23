@@ -38,7 +38,7 @@ AFTER_PS="$(mktemp)"
 AFTER_NET="$(mktemp)"
 trap 'rm -f "${BEFORE_PS}" "${BEFORE_NET}" "${AFTER_PS}" "${AFTER_NET}"' EXIT
 
-docker ps -a --format '{{.Names}}' | grep -v '^app$' | sort > "${BEFORE_PS}"
+docker ps -a --format '{{.Names}}' | awk '$0 != "app"' | sort > "${BEFORE_PS}"
 docker network ls --format '{{.Name}}' | sort > "${BEFORE_NET}"
 
 # 4. Re-render app.yml cleanly (CRLF-safe, mode 600)
@@ -53,7 +53,7 @@ sudo ./launcher rebuild app --skip-prereqs
 
 # 6. Post-rebuild verification against baseline
 echo "--- Step 4/5: Comparing shared-host baseline ---"
-docker ps -a --format '{{.Names}}' | grep -v '^app$' | sort > "${AFTER_PS}"
+docker ps -a --format '{{.Names}}' | awk '$0 != "app"' | sort > "${AFTER_PS}"
 docker network ls --format '{{.Name}}' | sort > "${AFTER_NET}"
 
 if diff -u "${BEFORE_PS}" "${AFTER_PS}"; then

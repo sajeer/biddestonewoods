@@ -11,7 +11,7 @@ Reproducible **OpenTofu** (`>= 1.9`, Cloudflare Provider `~> 5.0`) configuration
 | `pages.tf` | Cloudflare Pages project (`biddestonewoods`, `hugo --minify --source site`, `site/public`, `HUGO_VERSION` for Production & Preview, PR previews) + custom domain `biddestonewoods.us` |
 | `zone_rules.tf` | Zone SSL (`custom` + `strict`), `Always Use HTTPS`, `www` → apex `301` Redirect Ruleset, Discourse Configuration Ruleset (`rocket_loader = false`, `email_obfuscation = false`) |
 | `tunnel_access.tf` | Dedicated Tunnel (`biddestone-portal`) + ingress config (`community.biddestonewoods.us` → `http://app:80`) + Cloudflare Access One-Time PIN app (`community.biddestonewoods.us/admin*`) |
-| `dns_email.tf` | Proxied `www` and `community` DNS records + Cloudflare Email Routing rules (`board@`, `admin@`, `president@`, `secretary@`, `treasurer@biddestonewoods.us`) |
+| `dns_email.tf` | Proxied apex (`biddestonewoods.us` → Pages), `www`, and `community` DNS records + Cloudflare Email Routing rules (`board@`, `admin@`, `president@`, `secretary@`, `treasurer@biddestonewoods.us`) |
 | `r2_alerts.tf` | Private R2 backup bucket (`biddestone-discourse-backups`) + Tunnel Health, `$1` Budget, and R2 free-tier (8 GB / 800K / 8M) alerts |
 
 ---

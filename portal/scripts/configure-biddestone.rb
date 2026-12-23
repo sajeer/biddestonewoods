@@ -48,6 +48,7 @@ desired_settings = {
 }
 
 missing_settings = []
+failed_settings = []
 puts "\n--- 1. Site Settings ---"
 desired_settings.each do |key, target_val|
   unless SiteSetting.respond_to?(key)
@@ -60,7 +61,14 @@ desired_settings.each do |key, target_val|
     puts "  [OK] #{key} = #{current_val.inspect}"
   else
     puts "  [SET] #{key}: #{current_val.inspect} -> #{target_val.inspect}"
-    SiteSetting.public_send("#{key}=", target_val) unless dry_run
+    unless dry_run
+      begin
+        SiteSetting.public_send("#{key}=", target_val)
+      rescue Discourse::InvalidParameters, ActiveRecord::RecordInvalid => e
+        puts "  [WARN] Could not set #{key}=#{target_val.inspect}: #{e.message} — skipped"
+        failed_settings << "#{key} (#{e.message})"
+      end
+    end
   end
 end
 
@@ -470,4 +478,7 @@ end
 puts "\n=== Done (#{dry_run ? 'DRY RUN — no changes saved' : 'APPLIED'}) ==="
 if missing_settings.any?
   puts "WARNING: Unrecognized settings skipped (verify manually): #{missing_settings.join(', ')}"
+end
+if failed_settings.any?
+  puts "WARNING: Settings rejected by Discourse validation (verify manually): #{failed_settings.join('; ')}"
 end

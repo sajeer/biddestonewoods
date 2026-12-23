@@ -38,8 +38,9 @@ try {
 }
 
 # 3. WSL2 distro & clock drift
-$wslList = (wsl -l -v 2>&1) -join "`n"
-if ($wslList -match "$WslDistro\s+\w+\s+2") {
+# wsl.exe outputs UTF-16LE (embedded null bytes under Windows PowerShell 5.1); strip them before matching.
+$wslList = ((wsl -l -v 2>&1) -join "`n") -replace "`0", ""
+if ($wslList -match "(?m)\b$([regex]::Escape($WslDistro))\s+\w+\s+2\b") {
     Add-Check "WSL2 ($WslDistro)" 'PASS' 'Running on WSL version 2'
 } else {
     Add-Check "WSL2 ($WslDistro)" 'WARN' "Check 'wsl -l -v' output for $WslDistro version 2"

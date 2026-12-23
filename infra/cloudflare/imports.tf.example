@@ -56,6 +56,11 @@ import {
 }
 
 import {
+  to = cloudflare_dns_record.apex
+  id = "<ZONE_ID>/<APEX_DNS_RECORD_ID>"
+}
+
+import {
   to = cloudflare_dns_record.www
   id = "<ZONE_ID>/<WWW_DNS_RECORD_ID>"
 }

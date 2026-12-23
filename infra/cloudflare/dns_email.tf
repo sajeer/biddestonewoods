@@ -1,5 +1,15 @@
 # DNS records and Cloudflare Email Routing rules for biddestonewoods.us
 
+# Proxied apex CNAME (CNAME-flattened by Cloudflare) pointing biddestonewoods.us to Cloudflare Pages
+resource "cloudflare_dns_record" "apex" {
+  zone_id = var.cloudflare_zone_id
+  name    = var.domain
+  type    = "CNAME"
+  content = cloudflare_pages_project.public_site.subdomain
+  proxied = true
+  ttl     = 1
+}
+
 # Proxied www record so the zone-level 301 Redirect Rule matches www.biddestonewoods.us
 resource "cloudflare_dns_record" "www" {
   zone_id = var.cloudflare_zone_id

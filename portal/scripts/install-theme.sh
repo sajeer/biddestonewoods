@@ -104,13 +104,8 @@ if dark_scheme && theme.respond_to?(:dark_color_scheme_id=)
   theme.dark_color_scheme_id = dark_scheme.id
 end
 theme.save!
-theme.set_default!
 
-if dark_scheme && SiteSetting.respond_to?(:default_dark_mode_color_scheme_id=)
-  SiteSetting.default_dark_mode_color_scheme_id = dark_scheme.id
-end
-
-# Trigger stylesheet compilation to catch any SCSS syntax or token errors immediately
+# Trigger stylesheet compilation to catch any SCSS syntax or token errors before activating as default
 theme.theme_fields.reload
 if defined?(Stylesheet::Manager)
   begin
@@ -128,6 +123,12 @@ if errors.any?
     warn "THEME FIELD ERROR [target=#{field.target_id} name=#{field.name}]: #{field.error}"
   end
   abort "Theme compilation failed with #{errors.count} error(s)."
+end
+
+theme.set_default!
+
+if dark_scheme && SiteSetting.respond_to?(:default_dark_mode_color_scheme_id=)
+  SiteSetting.default_dark_mode_color_scheme_id = dark_scheme.id
 end
 
 def upload_brand_asset(path, filename, actor)
