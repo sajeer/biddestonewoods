@@ -1,8 +1,14 @@
+{{- $summary := strings.TrimSpace (.RawSummary | plainify) -}}
+{{- $plain := strings.TrimSpace .Plain -}}
+{{- $hasMore := or .Truncated (gt (len $plain) (len $summary)) -}}
 <li class="entry">
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
   <div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     {{- with .RawSummary }}<p>{{ . }}</p>{{ end }}
+    {{- if $hasMore }}
+    <p class="entry-more"><a href="{{ .RelPermalink }}" aria-label="Read full article: {{ .Title }}">Read full article <span aria-hidden="true">&rarr;</span></a></p>
+    {{- end }}
     {{- with .Params.image }}
     {{ partial "image.html" (dict "src" . "alt" ($.Params.image_alt | default "") "size" "704x396") }}
     {{- end }}
