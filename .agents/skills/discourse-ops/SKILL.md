@@ -62,15 +62,36 @@ Runs `docker exec app discourse backup` and confirms the archive uploads cleanly
   ```
   Checks `>= 10 GB` free disk, runs an on-demand R2 backup first, snapshots `docker ps -a` / `docker network ls`, re-renders `/var/discourse/containers/app.yml` via `portal/render-app-yml.sh`, pulls `/var/discourse`, runs `sudo ./launcher rebuild app --skip-prereqs`, and verifies zero host ports & untouched homelab containers.
 
-### 5. Resident Move-Out Offboarding
-Dry-run first (default), then apply with `CONFIRM=1`:
+### 5. Resident Move-Out & Rental Offboarding (Silent Hard-Lock)
+Dry-run first (default), then apply with `CONFIRM=1`. Preserves past posts under the resident's name, wipes private Street Address & Contact Phone Number fields, cancels pending invites, strips groups/Moderator, revokes sessions/API keys, and silently hard-locks (`active=false` + long-term `suspended_till`) with **zero automated email sent** (blocking email-code self-reactivation):
 ```bash
+# Single email (also warns if co-residents share the same house number):
 docker exec -i -e EMAIL=departing@example.com app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 docker exec -i -e EMAIL=departing@example.com -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
-```
-Removes the user from `household_voters` and `leadership`, suspends/deactivates the account, and reminds the admin to invite the incoming homeowner and assign 1 account for that lot to `household_voters`.
 
-### 6. Troubleshooting Quick Commands (Read-Only)
+# Whole household by Street Address (substring/house number, e.g., both spouses):
+docker exec -i -e ADDRESS="33184" app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+docker exec -i -e ADDRESS="33184" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+
+# Catch any non-staff account already removed from @residents by a board member in the Web UI:
+docker exec -i -e SYNC_REMOVED=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+docker exec -i -e SYNC_REMOVED=1 -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+```
+
+### 6. Annual Board Leadership Transition (Post-Election)
+Dry-run first (default), then apply with `CONFIRM=1`. Supports a 1–2 week handoff overlap (`ADD_EMAILS` right after election, then `REMOVE_EMAILS` after handoff) or single-step swap. Keeps outgoing officers in `@residents`/`@household_voters` and never strips Portal Admin (`admin=true`) automatically:
+```bash
+# Step 1 — Onboard incoming officer(s) (@leadership, Group Owner on @residents/@household_voters, Moderator):
+docker exec -i -e ADD_EMAILS="incoming@example.com" app rails runner - < ~/biddestone-woods/portal/scripts/rotate-leadership.rb
+docker exec -i -e ADD_EMAILS="incoming@example.com" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/rotate-leadership.rb
+
+# Step 2 — After 1-2 week overlap, demote outgoing officer(s) back to regular resident:
+docker exec -i -e REMOVE_EMAILS="outgoing@example.com" app rails runner - < ~/biddestone-woods/portal/scripts/rotate-leadership.rb
+docker exec -i -e REMOVE_EMAILS="outgoing@example.com" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/rotate-leadership.rb
+```
+Also complete the printed external checklist: Cloudflare Email Routing verification + `infra/cloudflare/terraform.tfvars` (`president@`/`secretary@`/`treasurer@`/`board@`) + `tofu apply`, and opt-in GitHub / Pages CMS collaborator updates.
+
+### 7. Troubleshooting Quick Commands (Read-Only)
 - **Discourse logs**: `docker exec app tail -n 100 /shared/log/rails/production.log`
 - **SMTP / email delivery logs**: `docker exec app rails runner "puts EmailLog.order(created_at: :desc).limit(10).map { |e| [e.created_at, e.email_type, e.to_address, e.bounced].join(' | ') }"`
 - **Skipped emails**: `docker exec app rails runner "puts SkippedEmailLog.order(created_at: :desc).limit(10).map { |e| [e.created_at, e.email_type, e.to_address, e.reason].join(' | ') }"`

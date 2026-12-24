@@ -182,6 +182,36 @@ if !dry_run
   end
 end
 
+# Ensure all @leadership members are Group Owners of @residents (and @household_voters if already a voter)
+# so board members can immediately remove departing residents/tenants in the Web UI without /admin access.
+if (leadership_grp = groups["leadership"])
+  residents_grp = groups["residents"]
+  voters_grp = groups["household_voters"]
+  leadership_grp.users.find_each do |leader|
+    if residents_grp
+      gu = GroupUser.find_by(group_id: residents_grp.id, user_id: leader.id)
+      if gu&.owner?
+        puts "  [OK] #{leader.username} is Group Owner of @residents"
+      else
+        puts "  [OWNER] Granting #{leader.username} Group Owner on @residents"
+        residents_grp.add_owner(leader) unless dry_run
+      end
+    end
+
+    if voters_grp
+      vgu = GroupUser.find_by(group_id: voters_grp.id, user_id: leader.id)
+      if vgu.nil?
+        puts "  [INFO] #{leader.username} is not in @household_voters — skipped Group Owner to preserve 1-vote-per-lot"
+      elsif vgu.owner?
+        puts "  [OK] #{leader.username} is Group Owner of @household_voters"
+      else
+        puts "  [OWNER] Granting #{leader.username} Group Owner on @household_voters"
+        vgu.update!(owner: true) unless dry_run
+      end
+    end
+  end
+end
+
 # 3. Categories & Permissions
 puts "\n--- 3. Categories ---"
 FULL   = CategoryGroup.permission_types[:full]

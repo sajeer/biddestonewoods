@@ -57,6 +57,9 @@ Click the **`+` (Gear / Options) → Build Poll** icon in the post composer:
   - Choose **Single Choice**, **Multiple Choice**, **Number Rating**, or **Ranked Choice**.
   - Set **"Show results"** to **When the poll is closed** for sensitive votes so early tallies don't bias later voters.
   - Toggle **Show who voted** off for anonymous ballots, and set an automatic closing date/time.
+- **Annual Board Elections (Hybrid Voting)**:
+  - Create an anonymous poll in **Neighborhood Polls** restricted to **`household_voters`**, with **Show results → When the poll is closed** and an automatic closing date.
+  - Residents who prefer paper or email ballots can submit them to the designated election coordinator. Check off each lot against the 1-vote-per-lot roster so every lot casts at most one ballot (online **or** offline, never both).
 
 ### 4. Answering & Solving Community Q&A
 In **Community Q&A**, once an official or helpful answer is posted, click the **Solution (checkmark)** button beneath that reply so future neighbors immediately see the **Accepted Solution** badge at the top of the thread.
@@ -72,7 +75,33 @@ Only pre-authorized email addresses can create an account or sign in to `communi
 
 When the resident clicks their invite link (or signs in for the first time), Discourse automatically requires them to enter their **Street Address** and **Contact Phone Number** before accessing the portal. Those two fields are visible **only to HOA board members and admins** — never to other neighbors.
 
-### 6. Resident Move-Out & Lot Transfers
-Notify a portal admin (`ADMIN_EMAILS`) whenever a household moves out so they can:
-- Suspend/anonymize the departing homeowner's account and remove them from `household_voters` and `residents` (using `portal/scripts/offboard-resident.rb`).
-- Confirm the new homeowner's email has been authorized and that exactly 1 account per lot holds `household_voters`.
+### 6. Resident Move-Out, Rentals & Lot Transfers
+Board members (`@leadership`) are **Group Owners** of `@residents` and `@household_voters`, so you can revoke neighborhood access immediately in the Web UI without needing `/admin`:
+
+1. **Immediate Board Cutoff (Web UI):**
+   - Go to **Groups → Residents** (`https://community.biddestonewoods.us/g/residents`) and click **Remove** next to each departing resident's account (check for spouses/partners at the same address).
+   - If the home was **sold**, also go to **Groups → Household Voters** (`https://community.biddestonewoods.us/g/household_voters`) and remove the departing owner.
+   - **Rental Properties:** Keep the **property owner** in `household_voters` (voting rights belong to the lot owner; they may optionally remain in `residents`). Assign **tenants** to `residents` only, and remove tenants from `residents` when their lease ends.
+2. **Silent Final Account Lock & PII Cleanup (Portal Admin):**
+   - Let a Portal Admin know the departing address/email (or simply that you removed them from `@residents`). The admin runs `portal/scripts/offboard-resident.rb` (`ADDRESS=...`, `EMAIL=...`, or `SYNC_REMOVED=1`) to silently hard-lock the account (no harsh "suspended" email sent, past Q&A posts preserved under their name, private Street Address & Phone cleared, pending invites canceled, and passwordless email-code re-login blocked).
+3. **Invite the Incoming Household:**
+   - Use **Profile → Invites** (`/my/invited`) to send email-bound invites to the new homeowner(s), assigning `residents` to each adult and `household_voters` to **exactly 1 account per lot**. *(After the initial neighborhood launch, Discourse is the sole authoritative resident roster — do not keep reusing old CSV files.)*
+
+### 7. Annual Board Leadership Transition (After Elections)
+Technical **Portal Admins** (2 maintainers on Cloudflare Access `/admin*`, R2/OpenTofu secrets, and the shared HOA vault) are separate from elected Board Officers, so annual elections never require rotating server secrets unless an Admin steps down.
+
+Follow this checklist for a smooth **1–2 week overlap** after each annual election:
+
+1. **Step 1 — Add Incoming Officers (Right After Election):**
+   - Ensure each newly elected officer already has a Discourse account (invite them first if needed).
+   - Ask a Portal Admin to run `portal/scripts/rotate-leadership.rb` with `ADD_EMAILS="..."` — this grants `@leadership`, Group Owner on `@residents`/`@household_voters`, and Discourse Moderator status so incoming officers can access **Leadership Drafts** and collaborate with outgoing officers during the handoff window.
+2. **Step 2 — Update Official Role-Based Emails (`president@`, `secretary@`, `treasurer@`, `board@`):**
+   - Portal Admin adds the incoming officer's personal email to Cloudflare Email Routing; the incoming officer clicks **Verify email address** in Cloudflare's confirmation email.
+   - Portal Admin updates `infra/cloudflare/terraform.tfvars` and runs `tofu apply` to switch `president@`, `secretary@`, `treasurer@`, and `board@biddestonewoods.us` (forwarded to the designated officer).
+   - Keep important board records, minutes, and templates in **Leadership Drafts** / **Leadership Updates** so institutional memory never leaves with a personal inbox.
+3. **Step 3 — Public Website Editing Access (Opt-In Only):**
+   - If an outgoing officer had GitHub / Pages CMS (`app.pagescms.org`) collaborator access to edit `biddestonewoods.us`, revoke their repository collaborator invite.
+   - Invite any incoming officer who wants to edit the public website.
+4. **Step 4 — Complete Handoff (After 1–2 Week Overlap):**
+   - Portal Admin runs `portal/scripts/rotate-leadership.rb` with `REMOVE_EMAILS="..."` — this removes outgoing officers from `@leadership`, revokes Group Ownership and Moderator status, and **keeps them in `@residents` / `@household_voters`** as regular neighbors.
+   - Publish a brief transition post in **Leadership Updates** introducing the new board officers.

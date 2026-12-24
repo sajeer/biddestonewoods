@@ -312,10 +312,10 @@ Cloudflare dashboard settings for the `community` subdomain: Rocket Loader off a
 
 | Group | Members | Permissions |
 |---|---|---|
-| Admins | 1 to 3 maintainers | Full admin. Also gated by Cloudflare Access. |
-| `leadership` (plus Moderator) | 3 to 7 board members | Create and pin topics in Leadership Updates, Newsletters, and Neighborhood Polls. Mark solutions in Q&A (`accept_all_solutions_allowed_groups`). Access to the private Leadership Drafts category. Authorize new resident email addresses via **Profile → Invites** (`/my/invited`). Visible, mentionable, and messageable by all signed-in residents. |
-| `household_voters` | Exactly 1 designated adult per lot (30 accounts) | Eligible for official one-vote-per-household polls. Mentionable/messageable by staff only; roster visible to staff only. |
-| `residents` | All verified residents | Read everything, post in Community Q&A / Events / Alerts / Site Feedback, reply where allowed, upload photos, vote in general polls. Mentionable/messageable by staff only so residents cannot mass-ping the entire neighborhood. |
+| Admins (Portal Admins) | 2 technical maintainers (separate from elected board terms) | Full Discourse admin + Cloudflare Access OTP on `/admin*`, OpenTofu state passphrase, and shared HOA vault. Kept separate from annual board elections so routine officer turnover never requires rotating R2/OpenTofu/Brevo secrets. |
+| `leadership` (plus Moderator & Group Owner) | 3 to 7 elected board members | Create and pin topics in Leadership Updates, Newsletters, and Neighborhood Polls. Mark solutions in Q&A (`accept_all_solutions_allowed_groups`). Access to the private Leadership Drafts category. Authorize new resident email addresses via **Profile → Invites** (`/my/invited`). Group Owners of `residents` (and `household_voters` if a lot voter) so officers can immediately remove departed residents/tenants in the Web UI without `/admin*`. Visible, mentionable, and messageable by all signed-in residents. |
+| `household_voters` | Exactly 1 designated adult per lot (30 accounts; belongs to the lot owner for rentals) | Eligible for official one-vote-per-household polls. Mentionable/messageable by staff only; roster visible to staff only. |
+| `residents` | All verified residents (owners and, where leased, current tenants) | Read everything, post in Community Q&A / Events / Alerts / Site Feedback, reply where allowed, upload photos, vote in general polls. For rental properties, the lot owner retains `household_voters` (and optional `residents`), while tenants hold `residents` only and are offboarded when their lease ends. Mentionable/messageable by staff only so residents cannot mass-ping the entire neighborhood. |
 
 ### 5.6 Categories
 
@@ -359,6 +359,7 @@ Remove or hide the default Staff, Lounge, and Uncategorized categories from resi
 - Board members use the composer `[grid]` syntax for multi-photo galleries. Discourse compresses images and opens them in a lightbox.
 - `poll_enabled`: true. Supported types include single choice, multiple choice, number rating, and ranked choice.
 - **One vote per household:** In the poll builder, limit voting to the `household_voters` group. Other residents can still see the poll and discuss it.
+- **Hybrid annual board elections:** Formal board elections may run as an anonymous `household_voters` poll (results hidden until close, scheduled close date) paired with a paper/email ballot option for residents who prefer offline voting, verified against the 1-vote-per-lot roster before tallying so no household double-votes.
 - **Informal polls:** Leave group limits empty so every resident can vote.
 - Document results visibility, anonymous voting, and automatic close dates in `docs/board-guide.md`.
 
@@ -419,7 +420,14 @@ Remove or hide the default Staff, Lounge, and Uncategorized categories from resi
 - **Virtual disk growth:** Check the size of `ext4.vhdx` quarterly. Compacting it requires `wsl --shutdown` and is an operator-approved task.
 - **Monitoring:** A free external uptime check for both URLs.
 - **Disk:** Remove old Discourse images only with targeted commands such as `docker image rm <id>` after confirming they belong to Discourse.
-- **Offboarding:** Suspend or anonymize accounts when a household moves out, and reassign the `household_voters` seat.
+- **Resident move-out & rental offboarding:**
+  1. **Immediate board cutoff (Web UI, zero `/admin*` needed):** Any `@leadership` Group Owner removes the departing resident or tenant from `/g/residents` (and `/g/household_voters` on a home sale; lot owners keep `household_voters` on tenant lease turnover).
+  2. **Silent full cleanup (`portal/scripts/offboard-resident.rb`):** Portal Admin runs `offboard-resident.rb` by `EMAIL`, `ADDRESS` (catches entire multi-adult household at once), or `SYNC_REMOVED=1`. The script strips groups/Moderator, invalidates pending invites, wipes private `Street Address` and `Contact Phone Number` fields, preserves helpful past posts under their name, revokes sessions/API keys, and silently hard-locks the account (`active = false` + long-term `suspended_till`) with **zero automated suspension email** (blocking passwordless email-code self-reactivation).
+  3. **Post-launch roster:** Retire `portal/invites.local.csv` after the initial neighborhood launch wave so Discourse is the single source of truth (preventing stale CSV re-invites).
+- **Annual board leadership transition (`portal/scripts/rotate-leadership.rb`):**
+  1. **1–2 week overlap:** Run `rotate-leadership.rb` with `ADD_EMAILS` after election results to grant incoming officers `@leadership`, Group Owner on `@residents`/`@household_voters`, and Moderator status while outgoing officers hand off context in `Leadership Drafts`.
+  2. **Cutover:** Run `rotate-leadership.rb` with `REMOVE_EMAILS` after handoff to revoke `@leadership`, Group Ownership, and Moderator status while keeping outgoing officers in `@residents` / `@household_voters` (and never modifying Portal Admin `admin=true` automatically).
+  3. **External accounts:** Verify new officer email(s) in Cloudflare Email Routing and update `president@`, `secretary@`, `treasurer@`, and `board@` (single designated officer) via `infra/cloudflare/terraform.tfvars` + `tofu apply`; update opt-in GitHub / Pages CMS collaborator access on `sajeer/biddestonewoods`.
 
 ---
 
