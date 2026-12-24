@@ -62,7 +62,7 @@ Click the **`+` (Gear / Options) → Build Poll** icon in the post composer:
   - Residents who prefer paper or email ballots can submit them to the designated election coordinator. Check off each lot against the 1-vote-per-lot roster so every lot casts at most one ballot (online **or** offline, never both).
 - **Automatic Duplicate Voter Alert (`@leadership` Inbox)**:
   - A daily automated check verifies that no Biddestone Lane **Street Number** has more than one active account in `@household_voters`.
-  - If a duplicate lot is detected, **Biddestone Woods** sends a private message to **`@leadership`** (and emails board officers) listing the conflicting street number and accounts with a direct link to `/g/household_voters`. Once a board Group Owner removes the extra account from `@household_voters`, the alert closes automatically on the next run.
+  - If a duplicate lot is detected, **Biddestone Woods** sends a private message to **`@leadership`** (and emails board officers) listing the conflicting street number and accounts with a direct link to `/g/household_voters`. Once a voting `@leadership` member (Group Owner of `@household_voters`) or a Portal Admin removes the extra account from `@household_voters`, the alert closes automatically on the next run.
 
 ### 4. Answering & Solving Community Q&A
 In **Community Q&A**, once an official or helpful answer is posted, click the **Solution (checkmark)** button beneath that reply so future neighbors immediately see the **Accepted Solution** badge at the top of the thread.
@@ -79,11 +79,11 @@ Only pre-authorized email addresses can create an account or sign in to `communi
 When the resident clicks their invite link (or signs in for the first time), Discourse automatically requires them to enter their **Street Number** (on Biddestone Lane) and **Contact Phone Number** before accessing the portal. Those two fields are visible **only to HOA board members and admins** — never to other neighbors.
 
 ### 6. Resident Move-Out, Rentals & Lot Transfers
-Board members (`@leadership`) are **Group Owners** of `@residents` and `@household_voters`, so you can revoke neighborhood access immediately in the Web UI without needing `/admin`:
+All board members (`@leadership`) are **Group Owners** of `@residents` so you can revoke neighborhood access immediately in the Web UI without needing `/admin`. *(To preserve 1-vote-per-lot, Group Ownership on `@household_voters` is granted only to `@leadership` members who are themselves their lot's designated voter; if you do not see a **Remove** button on `/g/household_voters`, ask another voting board member or a Portal Admin.)*
 
 1. **Immediate Board Cutoff (Web UI):**
    - Go to **Groups → Residents** (`https://community.biddestonewoods.us/g/residents`) and click **Remove** next to each departing resident's account (check for spouses/partners at the same address).
-   - If the home was **sold**, also go to **Groups → Household Voters** (`https://community.biddestonewoods.us/g/household_voters`) and remove the departing owner.
+   - If the home was **sold**, a voting board member (or Portal Admin) also goes to **Groups → Household Voters** (`https://community.biddestonewoods.us/g/household_voters`) and removes the departing owner.
    - **Rental Properties:** Keep the **property owner** in `household_voters` (voting rights belong to the lot owner; they may optionally remain in `residents`). Assign **tenants** to `residents` only, and remove tenants from `residents` when their lease ends.
 2. **Silent Final Account Lock & PII Cleanup (Portal Admin):**
    - Let a Portal Admin know the departing street number/email (or simply that you removed them from `@residents`). The admin runs `portal/scripts/offboard-resident.rb` (`STREET_NUMBER=...`, `EMAIL=...`, or `SYNC_REMOVED=1`) to silently hard-lock the account (no harsh "suspended" email sent, past Q&A posts preserved under their name, private Street Number & Phone cleared, pending invites canceled, and passwordless email-code re-login blocked).

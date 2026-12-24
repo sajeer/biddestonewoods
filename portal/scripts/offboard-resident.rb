@@ -39,6 +39,13 @@ def user_address(user, addr_field)
   UserCustomField.find_by(user_id: user.id, name: "user_field_#{addr_field.id}")&.value.to_s.strip
 end
 
+# Exact lot normalization — identical to check-duplicate-voters.rb (first run of digits).
+def normalize_street_number(val)
+  raw = val.to_s.strip
+  return "" if raw.empty?
+  raw[/\d+/] || raw.downcase.gsub(/\s+/, " ")
+end
+
 targets = []
 pending_only_emails = []
 
@@ -51,11 +58,13 @@ if !email_arg.empty?
   end
 elsif !address_arg.empty?
   abort "ERROR: 'Street Number' UserField not found in Discourse." unless addr_field
-  pattern = "%#{ActiveRecord::Base.sanitize_sql_like(address_arg.downcase)}%"
+  target_lot = normalize_street_number(address_arg)
+  abort "ERROR: Invalid STREET_NUMBER '#{address_arg}'." if target_lot.empty?
   matched_ids = UserCustomField
     .where(name: "user_field_#{addr_field.id}")
-    .where("LOWER(value) LIKE ?", pattern)
-    .pluck(:user_id)
+    .pluck(:user_id, :value)
+    .select { |_uid, val| normalize_street_number(val) == target_lot }
+    .map(&:first)
     .uniq
   targets = User.where(id: matched_ids).where("id > 0").order(:id).to_a
 elsif sync_removed
@@ -118,18 +127,17 @@ if admin_targets.any?
   end
 end
 
-# In single EMAIL mode, warn if other active accounts share the same Street Number (e.g., spouse/partner)
+# In single EMAIL mode, warn if other active accounts share the exact same normalized Street Number
 if !email_arg.empty? && addr_field
   targets.each do |u|
-    addr = user_address(u, addr_field)
-    next if addr.to_s.empty?
-    house_num = addr[/\A\d+/]
-    next unless house_num
+    house_num = normalize_street_number(user_address(u, addr_field))
+    next if house_num.empty?
     co_ids = UserCustomField
       .where(name: "user_field_#{addr_field.id}")
-      .where("value LIKE ?", "#{ActiveRecord::Base.sanitize_sql_like(house_num)}%")
       .where.not(user_id: u.id)
-      .pluck(:user_id)
+      .pluck(:user_id, :value)
+      .select { |_uid, val| normalize_street_number(val) == house_num }
+      .map(&:first)
       .uniq
     co_users = User.where(id: co_ids).where("id > 0").where(active: true).to_a
     if co_users.any?

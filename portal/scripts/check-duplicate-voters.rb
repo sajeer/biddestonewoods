@@ -105,9 +105,9 @@ body = <<~MD
   | :--- | :---: | :--- |
   #{rows.join("\n")}
 
-  ### How to fix (no `/admin` needed)
+  ### How to fix
   1. Open **[Groups → Household Voters](#{base_url}/g/household_voters)**.
-  2. Click **Remove** next to the extra account(s) for each lot listed above *(they will remain regular `@residents`)*.
+  2. Any `@leadership` member who is also a `@household_voters` Group Owner (or a Portal Admin) can click **Remove** next to the extra account(s) for each lot listed above *(they will remain regular `@residents`)*. If you do not see a **Remove** button, ask another voting board member or a Portal Admin to remove the extra account.
   3. This alert will close automatically on the next check once each lot has at most 1 voter.
 MD
 
