@@ -73,7 +73,7 @@ Only pre-authorized email addresses can create an account or sign in to `communi
 4. Under **Add to groups**, select **`residents`** — and also select **`household_voters`** **only** if this person is the single designated voter for their lot.
 5. Click **Save and Send Email Invite**.
 
-When the resident clicks their invite link (or signs in for the first time), Discourse automatically requires them to enter their **Street Address** and **Contact Phone Number** before accessing the portal. Those two fields are visible **only to HOA board members and admins** — never to other neighbors.
+When the resident clicks their invite link (or signs in for the first time), Discourse automatically requires them to enter their **Street Number** (on Biddestone Lane) and **Contact Phone Number** before accessing the portal. Those two fields are visible **only to HOA board members and admins** — never to other neighbors.
 
 ### 6. Resident Move-Out, Rentals & Lot Transfers
 Board members (`@leadership`) are **Group Owners** of `@residents` and `@household_voters`, so you can revoke neighborhood access immediately in the Web UI without needing `/admin`:
@@ -83,7 +83,7 @@ Board members (`@leadership`) are **Group Owners** of `@residents` and `@househo
    - If the home was **sold**, also go to **Groups → Household Voters** (`https://community.biddestonewoods.us/g/household_voters`) and remove the departing owner.
    - **Rental Properties:** Keep the **property owner** in `household_voters` (voting rights belong to the lot owner; they may optionally remain in `residents`). Assign **tenants** to `residents` only, and remove tenants from `residents` when their lease ends.
 2. **Silent Final Account Lock & PII Cleanup (Portal Admin):**
-   - Let a Portal Admin know the departing address/email (or simply that you removed them from `@residents`). The admin runs `portal/scripts/offboard-resident.rb` (`ADDRESS=...`, `EMAIL=...`, or `SYNC_REMOVED=1`) to silently hard-lock the account (no harsh "suspended" email sent, past Q&A posts preserved under their name, private Street Address & Phone cleared, pending invites canceled, and passwordless email-code re-login blocked).
+   - Let a Portal Admin know the departing street number/email (or simply that you removed them from `@residents`). The admin runs `portal/scripts/offboard-resident.rb` (`STREET_NUMBER=...`, `EMAIL=...`, or `SYNC_REMOVED=1`) to silently hard-lock the account (no harsh "suspended" email sent, past Q&A posts preserved under their name, private Street Number & Phone cleared, pending invites canceled, and passwordless email-code re-login blocked).
 3. **Invite the Incoming Household:**
    - Use **Profile → Invites** (`/my/invited`) to send email-bound invites to the new homeowner(s), assigning `residents` to each adult and `household_voters` to **exactly 1 account per lot**. *(After the initial neighborhood launch, Discourse is the sole authoritative resident roster — do not keep reusing old CSV files.)*
 

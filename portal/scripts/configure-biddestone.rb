@@ -454,16 +454,18 @@ else
   missing_settings << :default_categories_watching_first_post
 end
 
-# 6. Required First-Login Profile Fields (Street Address & Contact Phone Number — Board/Staff-only)
+# 6. Required First-Login Profile Fields (Street Number & Contact Phone Number — Board/Staff-only)
 puts "\n--- 6. Required First-Login Profile Fields ---"
 required_fields = [
   {
-    name: "Street Address",
-    description: "Your Biddestone Woods street address (e.g., 123 Biddestone Way). Visible to HOA board & admins only.",
+    name: "Street Number",
+    legacy_names: ["Street Address"],
+    description: "Your Biddestone Lane street number (e.g., 33000). Visible to HOA board & admins only.",
     position: 1,
   },
   {
     name: "Contact Phone Number",
+    legacy_names: [],
     description: "Primary phone number for HOA contact. Visible to HOA board & admins only.",
     position: 2,
   },
@@ -471,6 +473,7 @@ required_fields = [
 
 required_fields.each do |spec|
   desired_uf = {
+    name: spec[:name],
     field_type: "text",
     description: spec[:description],
     requirement: "for_all_users",
@@ -481,9 +484,11 @@ required_fields.each do |spec|
     searchable: false,
     position: spec[:position],
   }
-  uf = UserField.find_by("LOWER(name) = ?", spec[:name].downcase)
+  lookup_names = ([spec[:name]] + Array(spec[:legacy_names])).map(&:downcase)
+  uf = UserField.where("LOWER(name) IN (?)", lookup_names).order(:id).first
   if uf
     needs_update =
+      uf.name != desired_uf[:name] ||
       uf.field_type != desired_uf[:field_type] ||
       uf.description != desired_uf[:description] ||
       uf.requirement != desired_uf[:requirement] ||
@@ -494,14 +499,14 @@ required_fields.each do |spec|
       uf.searchable != desired_uf[:searchable] ||
       uf.position != desired_uf[:position]
     if needs_update
-      puts "  [UPDATE] UserField '#{uf.name}' (id=#{uf.id})"
+      puts "  [UPDATE] UserField '#{uf.name}' -> '#{desired_uf[:name]}' (id=#{uf.id})"
       uf.update!(desired_uf) unless dry_run
     else
       puts "  [OK] UserField '#{uf.name}' (id=#{uf.id}, requirement=#{uf.requirement}, staff_only=true)"
     end
   else
     puts "  [CREATE] UserField '#{spec[:name]}' (requirement=for_all_users, show_on_signup=true, staff_only=true)"
-    UserField.create!(desired_uf.merge(name: spec[:name])) unless dry_run
+    UserField.create!(desired_uf) unless dry_run
   end
 end
 

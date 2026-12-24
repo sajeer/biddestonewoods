@@ -1,36 +1,36 @@
 # Safely and silently offboard departed resident(s) when a Biddestone Woods household moves out
 # or a rental lease ends. Dry-run by default; pass CONFIRM=1 to apply changes.
 #
-# Preserves past Q&A posts under the resident's name, clears private Street Address & Contact
+# Preserves past Q&A posts under the resident's name, clears private Street Number & Contact
 # Phone Number fields, cancels pending invites, strips groups & Moderator status, revokes all
 # sessions/API keys, and hard-locks the account WITHOUT sending a harsh "suspended" email
 # (blocking passwordless 6-digit email-code self-reactivation).
 #
 # Modes (pass one):
-#   1. Single email (also checks & warns if co-residents share the same Street Address):
+#   1. Single email (also checks & warns if co-residents share the same Street Number):
 #      docker exec -i -e EMAIL=resident@example.com app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 #      docker exec -i -e EMAIL=resident@example.com -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 #
-#   2. Whole household by Street Address (substring match, e.g., house number "33184"):
-#      docker exec -i -e ADDRESS="33184" app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
-#      docker exec -i -e ADDRESS="33184" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+#   2. Whole household by Street Number (e.g., STREET_NUMBER="33000"; ADDRESS= also accepted as alias):
+#      docker exec -i -e STREET_NUMBER="33000" app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+#      docker exec -i -e STREET_NUMBER="33000" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 #
 #   3. Sync accounts already removed from @residents by a board member in the Web UI:
 #      docker exec -i -e SYNC_REMOVED=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 #      docker exec -i -e SYNC_REMOVED=1 -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 
 email_arg = ENV["EMAIL"].to_s.strip.downcase
-address_arg = ENV["ADDRESS"].to_s.strip
+address_arg = (ENV["STREET_NUMBER"].to_s.strip.empty? ? ENV["ADDRESS"] : ENV["STREET_NUMBER"]).to_s.strip
 sync_removed = ENV["SYNC_REMOVED"] == "1"
 confirm = ENV["CONFIRM"] == "1"
 
 mode_count = [!email_arg.empty?, !address_arg.empty?, sync_removed].count(true)
 if mode_count != 1
-  abort "ERROR: Specify exactly ONE mode: EMAIL=<email>, ADDRESS=<street-or-number>, or SYNC_REMOVED=1."
+  abort "ERROR: Specify exactly ONE mode: EMAIL=<email>, STREET_NUMBER=<number>, or SYNC_REMOVED=1."
 end
 
 acting_admin = User.where(admin: true).where("id > 0").order(:id).first || Discourse.system_user
-addr_field = UserField.find_by("LOWER(name) = ?", "street address")
+addr_field = UserField.where("LOWER(name) IN (?)", ["street number", "street address"]).order(:id).first
 phone_field = UserField.find_by("LOWER(name) = ?", "contact phone number")
 pii_field_keys = [addr_field, phone_field].compact.map { |f| "user_field_#{f.id}" }
 
@@ -50,7 +50,7 @@ if !email_arg.empty?
     pending_only_emails << email_arg
   end
 elsif !address_arg.empty?
-  abort "ERROR: 'Street Address' UserField not found in Discourse." unless addr_field
+  abort "ERROR: 'Street Number' UserField not found in Discourse." unless addr_field
   pattern = "%#{ActiveRecord::Base.sanitize_sql_like(address_arg.downcase)}%"
   matched_ids = UserCustomField
     .where(name: "user_field_#{addr_field.id}")
@@ -73,7 +73,7 @@ end
 
 puts "=== Biddestone Woods Silent Resident Offboarding (#{confirm ? 'APPLY' : 'DRY RUN'}) ==="
 puts "Acting admin: #{acting_admin.username} (id=#{acting_admin.id})"
-puts "Mode:         #{!email_arg.empty? ? "EMAIL=#{email_arg}" : !address_arg.empty? ? "ADDRESS=#{address_arg}" : 'SYNC_REMOVED=1'}"
+puts "Mode:         #{!email_arg.empty? ? "EMAIL=#{email_arg}" : !address_arg.empty? ? "STREET_NUMBER=#{address_arg}" : 'SYNC_REMOVED=1'}"
 
 # Check for pending invites matching an email with no registered user yet
 if pending_only_emails.any?
@@ -118,7 +118,7 @@ if admin_targets.any?
   end
 end
 
-# In single EMAIL mode, warn if other active accounts share the same Street Address (e.g., spouse/partner)
+# In single EMAIL mode, warn if other active accounts share the same Street Number (e.g., spouse/partner)
 if !email_arg.empty? && addr_field
   targets.each do |u|
     addr = user_address(u, addr_field)
@@ -134,8 +134,8 @@ if !email_arg.empty? && addr_field
     co_users = User.where(id: co_ids).where("id > 0").where(active: true).to_a
     if co_users.any?
       list = co_users.map { |c| "#{c.username} <#{c.email}> (#{user_address(c, addr_field)})" }.join("; ")
-      puts "\n[WARN] Co-resident account(s) also match house number #{house_num}: #{list}"
-      puts "       Re-run with ADDRESS=\"#{house_num}\" if the entire household moved out.\n"
+      puts "\n[WARN] Co-resident account(s) also match street number #{house_num}: #{list}"
+      puts "       Re-run with STREET_NUMBER=\"#{house_num}\" if the entire household moved out.\n"
     end
   end
 end
@@ -160,13 +160,13 @@ targets.each do |user|
   pii_present = UserCustomField.where(user_id: user.id, name: pii_field_keys).where.not(value: [nil, ""]).count
 
   puts "\nTarget: #{user.username} (id=#{user.id}, email=#{user.email}, active=#{user.active}, suspended=#{user.suspended?}, moderator=#{user.moderator?})"
-  puts "  Street Address:  #{addr.to_s.empty? ? '(blank)' : addr}"
+  puts "  Street Number:   #{addr.to_s.empty? ? '(blank)' : addr}"
   puts "  Custom groups:   #{custom_groups.empty? ? '(none)' : custom_groups.join(', ')}"
   puts "  Actions:"
   puts "    1. Remove from groups & group ownership: #{managed_groups.select { |g| custom_groups.include?(g) }.join(', ').then { |s| s.empty? ? '(already removed)' : s }}"
   puts "    2. Demote Moderator role" if user.moderator?
   puts "    3. Invalidate #{pending_invites.size} pending invite(s)" if pending_invites.any?
-  puts "    4. Clear #{pii_present} private PII field(s) (Street Address / Contact Phone Number)"
+  puts "    4. Clear #{pii_present} private PII field(s) (Street Number / Contact Phone Number)"
   puts "    5. Disable email digests/notifications, revoke sessions & API keys"
   puts "    6. Silently hard-lock account (active=false, suspended_till=+100y, NO email sent; posts preserved)"
 
@@ -196,7 +196,7 @@ targets.each do |user|
     puts "    [DONE] Invalidated pending invite id=#{inv.id}"
   end
 
-  # 4. Clear private Street Address & Contact Phone Number fields
+  # 4. Clear private Street Number & Contact Phone Number fields
   if pii_field_keys.any?
     cleared = UserCustomField.where(user_id: user.id, name: pii_field_keys).delete_all
     puts "    [DONE] Cleared #{cleared} private contact UserCustomField record(s)"

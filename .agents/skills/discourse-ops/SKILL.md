@@ -63,15 +63,15 @@ Runs `docker exec app discourse backup` and confirms the archive uploads cleanly
   Checks `>= 10 GB` free disk, runs an on-demand R2 backup first, snapshots `docker ps -a` / `docker network ls`, re-renders `/var/discourse/containers/app.yml` via `portal/render-app-yml.sh`, pulls `/var/discourse`, runs `sudo ./launcher rebuild app --skip-prereqs`, and verifies zero host ports & untouched homelab containers.
 
 ### 5. Resident Move-Out & Rental Offboarding (Silent Hard-Lock)
-Dry-run first (default), then apply with `CONFIRM=1`. Preserves past posts under the resident's name, wipes private Street Address & Contact Phone Number fields, cancels pending invites, strips groups/Moderator, revokes sessions/API keys, and silently hard-locks (`active=false` + long-term `suspended_till`) with **zero automated email sent** (blocking email-code self-reactivation):
+Dry-run first (default), then apply with `CONFIRM=1`. Preserves past posts under the resident's name, wipes private Street Number & Contact Phone Number fields, cancels pending invites, strips groups/Moderator, revokes sessions/API keys, and silently hard-locks (`active=false` + long-term `suspended_till`) with **zero automated email sent** (blocking email-code self-reactivation):
 ```bash
-# Single email (also warns if co-residents share the same house number):
+# Single email (also warns if co-residents share the same street number):
 docker exec -i -e EMAIL=departing@example.com app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 docker exec -i -e EMAIL=departing@example.com -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 
-# Whole household by Street Address (substring/house number, e.g., both spouses):
-docker exec -i -e ADDRESS="33184" app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
-docker exec -i -e ADDRESS="33184" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+# Whole household by Street Number (e.g., both spouses at the same house number):
+docker exec -i -e STREET_NUMBER="33000" app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
+docker exec -i -e STREET_NUMBER="33000" -e CONFIRM=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb
 
 # Catch any non-staff account already removed from @residents by a board member in the Web UI:
 docker exec -i -e SYNC_REMOVED=1 app rails runner - < ~/biddestone-woods/portal/scripts/offboard-resident.rb

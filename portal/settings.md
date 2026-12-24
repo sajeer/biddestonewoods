@@ -67,7 +67,7 @@ Create these two native `UserField`s with `requirement = for_all_users`, `show_o
 
 | Field Name | Type | Enforcement | Privacy |
 | :--- | :--- | :--- | :--- |
-| **Street Address** | Text | Required on invite redemption and on first login (`redirect_to_profile_if_required`) | Board/Staff only |
+| **Street Number** | Text | Required on invite redemption and on first login (`redirect_to_profile_if_required`) | Board/Staff only |
 | **Contact Phone Number** | Text | Required on invite redemption and on first login (`redirect_to_profile_if_required`) | Board/Staff only |
 
 ---

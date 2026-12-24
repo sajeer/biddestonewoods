@@ -33,6 +33,6 @@ Our private portal at [community.biddestonewoods.us](https://community.biddeston
 To protect resident privacy, the Resident Portal is **invite-only** and restricted to pre-authorized resident email addresses:
 
 1. **Existing households:** Watch your inbox for an invitation email from **Biddestone Woods**. Click the link to activate your account.
-2. **First-time sign-in:** When you log in for the first time, you will be asked to enter your **Street Address** and **Contact Phone Number** so the board can keep neighborhood records current. This contact information is visible **only to the HOA board**, never to other residents.
+2. **First-time sign-in:** When you log in for the first time, you will be asked to enter your **Street Number** (on Biddestone Lane) and **Contact Phone Number** so the board can keep neighborhood records current. This contact information is visible **only to the HOA board**, never to other residents.
 3. **Ongoing sign-in:** Visit [community.biddestonewoods.us](https://community.biddestonewoods.us), enter your authorized email address, and enter the 6-digit login code sent to your inbox.
-4. **New homeowner, missing an invite, or adding another adult in your household?** Email [board@biddestonewoods.us](mailto:board@biddestonewoods.us) with your name, Biddestone Woods street address, and the email address you would like authorized, and a board member will send your invitation.
+4. **New homeowner, missing an invite, or adding another adult in your household?** Email [board@biddestonewoods.us](mailto:board@biddestonewoods.us) with your name, Biddestone Lane street number, and the email address you would like authorized, and a board member will send your invitation.
