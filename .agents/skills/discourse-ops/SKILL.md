@@ -48,11 +48,23 @@ docker exec -i app rails runner - < ~/biddestone-woods/portal/scripts/configure-
 ```
 Verifies every `SiteSetting` with `respond_to?`, creates `leadership`, `household_voters`, and `residents` groups, creates the 5 HOA categories (including private `Leadership Drafts` and Solved on `Community Q&A`), and configures `default_categories_watching_first_post` for `Newsletters`.
 
-### 3. On-Demand Cloudflare R2 Backup
+### 3. On-Demand Cloudflare R2 Backup & Portable Handoff Export
 ```bash
+# Trigger an on-demand R2 backup:
 bash ~/biddestone-woods/portal/scripts/backup-now.sh
+
+# Export a verified portable backup (.tar.gz + SHA256SUMS + HANDOFF-MANIFEST.txt, mode 700)
+# for host migration or cross-account owner exit (see docs/owner-handoff.md):
+bash ~/biddestone-woods/portal/scripts/export-handoff-backup.sh
+# Or export the latest existing R2 archive without running a new dump:
+SKIP_BACKUP=1 bash ~/biddestone-woods/portal/scripts/export-handoff-backup.sh
 ```
-Runs `docker exec app discourse backup` and confirms the archive uploads cleanly to `biddestone-discourse-backups` in Cloudflare R2.
+For disaster recovery or cross-account migration restore, prefer CLI restore over the Web UI to avoid tunnel timeouts:
+```bash
+docker exec app discourse enable_restore
+docker exec app discourse restore <biddestone-woods-YYYY-MM-DD-HHMMSS-v....tar.gz>
+docker exec app rails runner 'SiteSetting.allow_restore = false'
+```
 
 ### 4. Routine Monthly Updates vs. Quarterly CLI Rebuild
 - **Monthly / Routine**: Upgrade via Web UI at `https://community.biddestonewoods.us/admin/upgrade` (behind Cloudflare Access OTP).

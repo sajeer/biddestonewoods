@@ -15,9 +15,14 @@ Runbook for deploying Biddestone Woods on a dedicated **Linux host** (mini PC, R
 
 ---
 
-## Prerequisites
+## Prerequisites & Hardware Notes
 
-Recommended: **2 vCPU, 4 GB RAM, 32 GB+ SSD** (minimum: 1 vCPU, 1 GB RAM + 2 GB swap, 10 GB disk).
+Recommended: **2+ vCPU, 4 GB+ RAM, 32 GB+ SSD** (minimum: 1 vCPU, 2 GB RAM + 2 GB swap, 16 GB+ disk).
+
+> **Raspberry Pi 5 (`arm64`) & Mini PC Notes:**
+> - Official `discourse_docker` supports both `amd64` (x86_64 mini PC / VPS) and `arm64` (`aarch64`, Raspberry Pi 5 running 64-bit Debian/Ubuntu).
+> - On a **Raspberry Pi 5**, use the **4 GB or 8 GB RAM** model and boot/store `/var/discourse` on an **NVMe HAT or USB SSD — never a microSD card** (PostgreSQL and Redis write amplification will wear out microSD cards quickly).
+> - If transferring off personal Cloudflare/GitHub/Brevo accounts at the same time, follow [docs/owner-handoff.md](./owner-handoff.md) alongside this runbook.
 
 1. **Install required tools** (Debian / Ubuntu / Raspberry Pi OS):
    ```bash
@@ -71,9 +76,39 @@ Recommended: **2 vCPU, 4 GB RAM, 32 GB+ SSD** (minimum: 1 vCPU, 1 GB RAM + 2 GB 
    docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
    docker network ls
    ```
-7. **Configure Discourse OR Restore from R2**:
-   - **Fresh install**: Complete [portal/settings.md](../portal/settings.md), run the pre-launch restore drill in [backup-restore.md](./backup-restore.md), and bulk-invite residents using a local copy of `portal/invites.csv.example`.
-   - **Migration / Disaster Recovery**: Follow **Disaster Recovery** in [backup-restore.md](./backup-restore.md) to restore your latest R2 snapshot directly at `https://community.biddestonewoods.us/admin/backups`.
+7. **Configure Discourse OR Restore from Backup**:
+   - **Fresh install**: Run `portal/scripts/configure-biddestone.rb` + `portal/scripts/install-theme.sh`, complete the pre-launch restore drill in [backup-restore.md](./backup-restore.md), and authorize resident emails.
+   - **Migration / Disaster Recovery**: Follow the **CLI Restore** (same R2 account) or **Cross-Account / Offline `.tar.gz` Restore** (`export-handoff-backup.sh`) in [backup-restore.md](./backup-restore.md).
+
+8. **Schedule Daily Duplicate `@household_voters` Audit (`systemd` timer — Linux equivalent of Windows Task Scheduler)**:
+   Create `/etc/systemd/system/biddestone-voter-audit.service`:
+   ```ini
+   [Unit]
+   Description=Biddestone Woods duplicate @household_voters audit
+   After=docker.service
+
+   [Service]
+   Type=oneshot
+   ExecStart=/bin/bash -c 'docker exec -i app rails runner - < /opt/biddestone/portal/scripts/check-duplicate-voters.rb'
+   ```
+   Create `/etc/systemd/system/biddestone-voter-audit.timer`:
+   ```ini
+   [Unit]
+   Description=Run Biddestone Woods duplicate voter audit daily at 08:00
+
+   [Timer]
+   OnCalendar=*-*-* 08:00:00
+   Persistent=true
+
+   [Install]
+   WantedBy=timers.target
+   ```
+   Enable and verify:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now biddestone-voter-audit.timer
+   sudo systemctl list-timers biddestone-voter-audit.timer
+   ```
 
 ---
 
@@ -96,4 +131,4 @@ Recommended: **2 vCPU, 4 GB RAM, 32 GB+ SSD** (minimum: 1 vCPU, 1 GB RAM + 2 GB 
      sudo ./launcher rebuild app
      ```
 - **OS Patching**: Patch the Linux host monthly and confirm `biddestone_tunnel` and `app` start cleanly after reboot.
-- **Resident Offboarding**: Suspend/anonymize departed accounts and reassign their lot's `household_voters` seat.
+- **Resident Offboarding & Board Rotation**: Use `portal/scripts/offboard-resident.rb` on household move-outs and `portal/scripts/rotate-leadership.rb` after annual elections (see [docs/board-guide.md](./board-guide.md)).

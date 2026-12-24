@@ -52,18 +52,55 @@ Before running `sudo ./launcher rebuild app` during quarterly or security mainte
 
 ---
 
-## 5. Disaster Recovery / Host Migration Procedure (< 15-Minute RTO)
+## 5. Disaster Recovery & Host Migration (< 15-Minute RTO)
 
-If your Windows PC fails — or when migrating to a dedicated Linux mini PC / VPS:
+> Moving the portal off personal accounts (Cloudflare Registrar/Account, GitHub, Brevo) to HOA-owned accounts and another resident's host? Follow the full **[Owner Exit & HOA Technical Handoff Playbook](./owner-handoff.md)** first.
 
-1. **Public site (`https://biddestonewoods.us`)**: Already hosted on Cloudflare Pages from Git; requires zero recovery action and stays online throughout the outage.
+### What Is Inside vs. Outside the `.tar.gz` Backup
+- **Inside Discourse's `.tar.gz`:** Full PostgreSQL database (all resident accounts, groups, categories, topics, polls, site settings, `Street Number` / `Contact Phone Number` fields), all uploaded photos/PDFs, SVG brand logos, and the custom Biddestone Woods theme.
+- **Outside the `.tar.gz` (stored in the shared HOA Password Manager Vault + sealed Treasurer Emergency Sheet):** `portal/.env` (tunnel token, Brevo SMTP creds, R2 keys, `ADMIN_EMAILS`), `infra/cloudflare/terraform.tfvars`, `backend.hcl`, `TF_VAR_state_passphrase`, and account logins.
+
+### Option A — Same Cloudflare Account (Direct R2 Restore)
+If your Windows PC fails — or when migrating to a Linux mini PC / Raspberry Pi 5 on the **same** Cloudflare R2 bucket:
+
+1. **Public site (`https://biddestonewoods.us`)**: Hosted on Cloudflare Pages from Git; stays online throughout any portal outage.
 2. **Retrieve secrets**: Pull `portal/.env` from your shared **2-admin HOA password manager vault**.
 3. **Bootstrap tunnel & Discourse on replacement host**:
    - On Windows (Docker Desktop + WSL 2): follow [runbook-windows.md](./runbook-windows.md) through **Section 3.3**.
-   - On Linux: follow [runbook-linux.md](./runbook-linux.md) through **Step 5**.
-4. **Restore from Cloudflare R2**:
-   - Log into `https://community.biddestonewoods.us/admin/backups` (through Cloudflare Access One-Time PIN).
-   - Temporarily enable `allow_restore` in **Admin → Settings → Backups**.
-   - Click **Restore** on the latest daily `.tar.gz` snapshot pulled directly from R2.
-   - Once restored, disable `allow_restore` again.
-5. **Verify**: Confirm resident accounts, groups (`residents`, `leadership`, `household_voters`), Leadership Updates, photos, Q&A solved answers, polls, and newsletters are all intact.
+   - On Linux / Raspberry Pi 5: follow [runbook-linux.md](./runbook-linux.md) through **Step 5**.
+4. **Restore via CLI (recommended — faster and avoids Cloudflare Tunnel HTTP timeouts on large archives):**
+   ```bash
+   # List available R2 backup archives from inside Discourse:
+   docker exec app rails runner 'puts BackupRestore::BackupStore.create.files.map(&:filename)'
+
+   # Enable restore and restore the chosen archive directly from R2:
+   docker exec app discourse enable_restore
+   docker exec app discourse restore <biddestone-woods-YYYY-MM-DD-HHMMSS-v....tar.gz>
+
+   # Re-lock allow_restore after restore completes:
+   docker exec app rails runner 'SiteSetting.allow_restore = false'
+   ```
+   *(Alternatively, for small backups you can restore via the Web UI at `https://community.biddestonewoods.us/admin/backups` after temporarily setting `allow_restore = true`.)*
+5. **Verify**: Confirm resident accounts, groups (`residents`, `leadership`, `household_voters`), Leadership Updates, photos, Q&A solved answers, polls, newsletters, and a fresh manual R2 backup (`backup-now.sh`).
+
+### Option B — Cross-Account / Offline `.tar.gz` Restore (Owner Exit / New Cloudflare Account)
+When migrating into a **new HOA-owned Cloudflare account** (new R2 bucket):
+
+1. On the outgoing host, export a verified portable backup bundle (`mode 700`):
+   ```bash
+   bash ~/biddestone-woods/portal/scripts/export-handoff-backup.sh
+   ```
+   Verify `SHA256SUMS` and transfer the `.tar.gz` archive securely (e.g., encrypted USB drive — never commit to Git).
+2. On the replacement host (after bootstrapping Discourse with the new HOA `portal/.env`), verify the checksum and place the archive in Discourse's local backup directory:
+   ```bash
+   sha256sum -c SHA256SUMS
+   sudo mkdir -p /var/discourse/shared/standalone/backups/default
+   sudo cp <biddestone-woods-....tar.gz> /var/discourse/shared/standalone/backups/default/
+   ```
+3. Temporarily enable restore and restore from the local archive:
+   ```bash
+   docker exec app discourse enable_restore
+   docker exec app discourse restore <biddestone-woods-....tar.gz>
+   docker exec app rails runner 'SiteSetting.allow_restore = false'
+   ```
+4. Immediately trigger a fresh backup (`bash ~/biddestone-woods/portal/scripts/backup-now.sh`) to verify daily uploads land cleanly in the **new HOA R2 bucket**, then remove the local copy from `/var/discourse/shared/standalone/backups/default/`.

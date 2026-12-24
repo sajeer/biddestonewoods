@@ -106,6 +106,7 @@ biddestone-woods/
 │   ├── dns-email.md
 │   ├── cloudflare-access.md
 │   ├── backup-restore.md
+│   ├── owner-handoff.md        # Owner exit, account transfers, mini PC/Pi 5 migration, & Treasurer emergency sheet
 │   ├── runbook.md
 │   ├── windows-host.md         # WSL2, Docker Desktop, autostart, Windows Update
 │   └── board-guide.md          # How board members post, run polls, send newsletters
@@ -420,6 +421,7 @@ Remove or hide the default Staff, Lounge, and Uncategorized categories from resi
 - **Virtual disk growth:** Check the size of `ext4.vhdx` quarterly. Compacting it requires `wsl --shutdown` and is an operator-approved task.
 - **Monitoring:** A free external uptime check for both URLs.
 - **Disk:** Remove old Discourse images only with targeted commands such as `docker image rm <id>` after confirming they belong to Discourse.
+- **Owner exit, host migration & dual secret continuity (`docs/owner-handoff.md`):** Keep non-database secrets (`portal/.env`, `infra/cloudflare/terraform.tfvars`, `backend.hcl`, `TF_VAR_state_passphrase`, registrar/Cloudflare/GitHub/Brevo logins) in **both** a shared HOA password manager vault (shared with a designated Board Officer such as the Treasurer) and a sealed printed emergency recovery sheet stored with the Treasurer's physical records. Use `portal/scripts/export-handoff-backup.sh` + CLI `discourse restore` when migrating to another resident's Linux mini PC / Raspberry Pi 5 (ARM64 + SSD, never microSD) / Windows PC, or fall back to the \$0/month static-only site (`biddestonewoods.us` + board email forwarding) if no volunteer hosts Discourse.
 - **Duplicate household voter audit (`portal/scripts/check-duplicate-voters.rb`):** Runs daily via Windows Task Scheduler (`\Biddestone\CheckDuplicateVoters`) and on demand before official HOA polls. Checks active `@household_voters` grouped by normalized `Street Number`; if any lot has >1 voter, sends a deduplicated Discourse Private Message to `@leadership` (also emailing board officers) with a direct link to `/g/household_voters`, and auto-closes the PM once resolved.
 - **Resident move-out & rental offboarding:**
   1. **Immediate board cutoff (Web UI, zero `/admin*` needed):** Any `@leadership` Group Owner removes the departing resident or tenant from `/g/residents` (and `/g/household_voters` on a home sale; lot owners keep `household_voters` on tenant lease turnover).

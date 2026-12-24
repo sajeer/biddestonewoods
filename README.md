@@ -14,7 +14,8 @@ Two-tier open-source web presence for the ~30 households of Biddestone Woods:
 - **[docs/runbook-linux.md](./docs/runbook-linux.md)** — Linux host deployment & future migration runbook
 - **[docs/dns-email.md](./docs/dns-email.md)** — Cloudflare DNS, single combined SPF, DKIM, DMARC, Brevo Free SMTP, and Email Routing
 - **[docs/cloudflare-access.md](./docs/cloudflare-access.md)** — Cloudflare Access One-Time PIN (`/admin*`), Configuration Rule, and Tunnel Health alerts
-- **[docs/backup-restore.md](./docs/backup-restore.md)** — Daily R2 backups, pre-launch restore drill, pre-upgrade checklist, and `< 15-minute` disaster recovery
+- **[docs/backup-restore.md](./docs/backup-restore.md)** — Daily R2 backups, pre-launch restore drill, CLI & cross-account restore, pre-upgrade checklist, and `< 15-minute` disaster recovery
+- **[docs/owner-handoff.md](./docs/owner-handoff.md)** — Owner Exit & HOA Technical Handoff Playbook (Cloudflare Registrar/Account transfer, OpenTofu rebuild, GitHub Org transfer, Brevo swap, mini PC / Raspberry Pi 5 migration, \$0/mo static fallback, and printable Treasurer Emergency Recovery Sheet)
 - **[docs/board-guide.md](./docs/board-guide.md)** — Board member guide for Pages CMS editing, PR previews, Discourse galleries, polls, and newsletters
 - **[portal/settings.md](./portal/settings.md)** — Complete Discourse Admin settings, groups, and categories checklist
 - **[infra/cloudflare/README.md](./infra/cloudflare/README.md)** — OpenTofu Infrastructure as Code for all Cloudflare resources (remote AES-GCM encrypted state in R2)
