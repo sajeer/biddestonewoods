@@ -40,10 +40,13 @@
     }
 
     .login-left-side .login-header,
-    .login-left-side .code-login-form,
-    .login-left-side .passkey-login-button {
+    .login-left-side .code-login-form {
       margin-inline: 0;
       padding-inline: 0;
+    }
+
+    .login-left-side .passkey-login-button {
+      margin-inline: 0;
     }
   }
 }
@@ -69,6 +72,7 @@
 .static-login .body-page img.site-logo,
 .login-fullpage .login-welcome img.site-logo,
 .login-fullpage .login-left-side img.site-logo {
+  box-sizing: border-box;
   background-color: var(--t-BiddestoneWoods-color-band-hemlock);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--d-border-radius);

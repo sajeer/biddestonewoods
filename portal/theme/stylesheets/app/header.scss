@@ -1,12 +1,15 @@
 // Hemlock top header band with 3px goldenrod rule and subtle Public Site link.
 
+// Explicitly include login-page/static-login to override core's light /login header background.
 .d-header,
 .login-page .d-header,
 .static-login .d-header {
   background-color: var(--t-BiddestoneWoods-color-band-hemlock);
   border-bottom: 3px solid var(--t-BiddestoneWoods-color-accent-gold);
   box-shadow: none;
+}
 
+.d-header {
   #site-text-logo {
     color: var(--t-BiddestoneWoods-color-text-on-hemlock);
     font-family: var(--heading-font-family);
@@ -21,13 +24,10 @@
     outline-offset: 2px;
   }
 
-  .d-header-icons {
+  .d-header-icons .bw-public-link-item {
+    display: flex;
     align-items: center;
-
-    .bw-public-link-item {
-      display: flex;
-      align-items: center;
-    }
+    align-self: center;
   }
 }
 
@@ -56,6 +56,12 @@
     color: var(--t-BiddestoneWoods-color-text-on-hemlock);
   }
 
+  &__label {
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   &__icon {
     font-size: var(--font-down-2);
     opacity: 0.85;
@@ -65,7 +71,6 @@
     min-width: 2.75rem;
     min-height: 2.75rem;
     padding: 0;
-    margin-inline-end: var(--space-1);
 
     &__label {
       display: none;
