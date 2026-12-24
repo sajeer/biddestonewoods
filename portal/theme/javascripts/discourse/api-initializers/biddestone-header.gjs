@@ -22,7 +22,7 @@ class PublicSiteHeaderLink extends Component {
 
   <template>
     {{#if this.url}}
-      <li class="header-dropdown-toggle">
+      <li class="header-dropdown-toggle bw-public-link-item">
         <a
           href={{this.url}}
           class="bw-public-link"

@@ -1,6 +1,8 @@
 // Hemlock top header band with 3px goldenrod rule and subtle Public Site link.
 
-.d-header {
+.d-header,
+.login-page .d-header,
+.static-login .d-header {
   background-color: var(--t-BiddestoneWoods-color-band-hemlock);
   border-bottom: 3px solid var(--t-BiddestoneWoods-color-accent-gold);
   box-shadow: none;
@@ -18,13 +20,24 @@
     outline: 3px solid var(--t-BiddestoneWoods-color-accent-gold);
     outline-offset: 2px;
   }
+
+  .d-header-icons {
+    align-items: center;
+
+    .bw-public-link-item {
+      display: flex;
+      align-items: center;
+    }
+  }
 }
 
 .bw-public-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-3);
+  min-height: 2.4rem;
+  padding: 0 var(--space-3);
   margin-inline-end: var(--space-1);
   border: 1px solid var(--t-BiddestoneWoods-color-text-on-hemlock-muted);
   border-radius: var(--d-border-radius);
@@ -32,7 +45,8 @@
   font-size: var(--font-down-1);
   font-weight: 700;
   text-decoration: none;
-  line-height: 1.3;
+  line-height: 1.2;
+  white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 
   &:hover,
@@ -48,10 +62,18 @@
   }
 
   @include viewport.until(sm) {
-    padding: var(--space-1) var(--space-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    margin-inline-end: var(--space-1);
 
     &__label {
       display: none;
+    }
+
+    &__icon {
+      font-size: var(--font-0);
+      opacity: 1;
     }
   }
 }

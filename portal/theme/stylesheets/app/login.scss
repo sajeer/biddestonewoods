@@ -18,6 +18,34 @@
   .login-subheader {
     color: var(--t-BiddestoneWoods-color-text-muted);
   }
+
+  // Ensure accessible >= 44px tap targets on touch viewports
+  @include viewport.until(md) {
+    #login-button,
+    .login-button,
+    .code-login-form__continue,
+    .code-login-form__password-toggle,
+    .passkey-login-button,
+    .form-kit__control-input,
+    #login-account-name,
+    #login-account-password {
+      min-height: 2.75rem;
+    }
+  }
+
+  // Align title, email-code form, and passkey button cleanly on mobile
+  @include viewport.until(sm) {
+    .login-left-side {
+      padding: var(--space-5) var(--space-4);
+    }
+
+    .login-left-side .login-header,
+    .login-left-side .code-login-form,
+    .login-left-side .passkey-login-button {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
 }
 
 .static-login {
@@ -28,4 +56,23 @@
     border-radius: var(--d-border-radius);
     padding: var(--space-6);
   }
+
+  @include viewport.until(md) {
+    .login-button {
+      min-height: 2.75rem;
+    }
+  }
+}
+
+// Keep the light-text brand SVG crisp on light login cards
+.static-login .login-welcome img.site-logo,
+.static-login .body-page img.site-logo,
+.login-fullpage .login-welcome img.site-logo,
+.login-fullpage .login-left-side img.site-logo {
+  background-color: var(--t-BiddestoneWoods-color-band-hemlock);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--d-border-radius);
+  border-bottom: 3px solid var(--t-BiddestoneWoods-color-accent-gold);
+  max-width: 100%;
+  height: auto;
 }
