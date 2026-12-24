@@ -1,10 +1,11 @@
-<#
+﻿<#
 .SYNOPSIS
-  Registers the Windows Task Scheduler logon task for Biddestone Woods portal recovery (SPEC.md 5.1).
+  Registers Windows Task Scheduler tasks for Biddestone Woods portal recovery and daily voter audit.
 .DESCRIPTION
   Must be run by the operator in an elevated (Administrator) PowerShell window under the
-  Windows account that owns Docker Desktop. Registers task '\Biddestone\StartPortal' triggered
-  at logon with a 60-second delay.
+  Windows account that owns Docker Desktop. Registers:
+    1. '\Biddestone\StartPortal' — triggered at logon with a 60-second delay.
+    2. '\Biddestone\CheckDuplicateVoters' — daily at 08:00 to alert @leadership if >1 voter shares a Street Number.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File windows\install-startup-tasks.ps1
 #>
@@ -12,6 +13,8 @@
 param(
     [string]$TaskFolder = '\Biddestone\',
     [string]$TaskName = 'StartPortal',
+    [string]$VoterAuditTaskName = 'CheckDuplicateVoters',
+    [string]$VoterAuditTime = '08:00',
     [switch]$NoLock
 )
 
@@ -34,5 +37,14 @@ $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interac
 
 Register-ScheduledTask -TaskPath $TaskFolder -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Force | Out-Null
 
+$voterScriptPath = (Resolve-Path (Join-Path $PSScriptRoot 'check-duplicate-voters.ps1')).Path
+$voterArgLine = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$voterScriptPath`""
+$voterAction = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $voterArgLine
+$voterTrigger = New-ScheduledTaskTrigger -Daily -At $VoterAuditTime
+$voterSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+
+Register-ScheduledTask -TaskPath $TaskFolder -TaskName $VoterAuditTaskName -Action $voterAction -Trigger $voterTrigger -Settings $voterSettings -Principal $principal -Force | Out-Null
+
 Write-Output "Registered scheduled task '${TaskFolder}${TaskName}' for user '$env:USERNAME' (60s logon delay)."
-Write-Output "Log output will be written to: $env:ProgramData\Biddestone\startup.log"
+Write-Output "Registered scheduled task '${TaskFolder}${VoterAuditTaskName}' for user '$env:USERNAME' (daily at $VoterAuditTime)."
+Write-Output "Logs will be written to: $env:ProgramData\Biddestone\"

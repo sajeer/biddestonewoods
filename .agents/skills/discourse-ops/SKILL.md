@@ -91,7 +91,17 @@ docker exec -i -e REMOVE_EMAILS="outgoing@example.com" -e CONFIRM=1 app rails ru
 ```
 Also complete the printed external checklist: Cloudflare Email Routing verification + `infra/cloudflare/terraform.tfvars` (`president@`/`secretary@`/`treasurer@`/`board@`) + `tofu apply`, and opt-in GitHub / Pages CMS collaborator updates.
 
-### 7. Troubleshooting Quick Commands (Read-Only)
+### 7. Duplicate Household Voter Audit (`@leadership` Alert)
+Checks active `@household_voters` grouped by normalized `Street Number` and sends a deduplicated Private Message to `@leadership` if any lot has > 1 voter (auto-closes the PM once resolved). Scheduled daily via `\Biddestone\CheckDuplicateVoters` (`windows/check-duplicate-voters.ps1`), and runnable anytime before an official HOA poll:
+```bash
+# Dry-run preview (no PM created):
+docker exec -i -e DRY_RUN=1 app rails runner - < ~/biddestone-woods/portal/scripts/check-duplicate-voters.rb
+
+# Live check:
+docker exec -i app rails runner - < ~/biddestone-woods/portal/scripts/check-duplicate-voters.rb
+```
+
+### 8. Troubleshooting Quick Commands (Read-Only)
 - **Discourse logs**: `docker exec app tail -n 100 /shared/log/rails/production.log`
 - **SMTP / email delivery logs**: `docker exec app rails runner "puts EmailLog.order(created_at: :desc).limit(10).map { |e| [e.created_at, e.email_type, e.to_address, e.bounced].join(' | ') }"`
 - **Skipped emails**: `docker exec app rails runner "puts SkippedEmailLog.order(created_at: :desc).limit(10).map { |e| [e.created_at, e.email_type, e.to_address, e.reason].join(' | ') }"`

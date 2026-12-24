@@ -60,6 +60,9 @@ Click the **`+` (Gear / Options) → Build Poll** icon in the post composer:
 - **Annual Board Elections (Hybrid Voting)**:
   - Create an anonymous poll in **Neighborhood Polls** restricted to **`household_voters`**, with **Show results → When the poll is closed** and an automatic closing date.
   - Residents who prefer paper or email ballots can submit them to the designated election coordinator. Check off each lot against the 1-vote-per-lot roster so every lot casts at most one ballot (online **or** offline, never both).
+- **Automatic Duplicate Voter Alert (`@leadership` Inbox)**:
+  - A daily automated check verifies that no Biddestone Lane **Street Number** has more than one active account in `@household_voters`.
+  - If a duplicate lot is detected, **Biddestone Woods** sends a private message to **`@leadership`** (and emails board officers) listing the conflicting street number and accounts with a direct link to `/g/household_voters`. Once a board Group Owner removes the extra account from `@household_voters`, the alert closes automatically on the next run.
 
 ### 4. Answering & Solving Community Q&A
 In **Community Q&A**, once an official or helpful answer is posted, click the **Solution (checkmark)** button beneath that reply so future neighbors immediately see the **Accepted Solution** badge at the top of the thread.
